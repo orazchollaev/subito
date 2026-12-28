@@ -11,3 +11,5 @@ It asks for a folder and a stack: vanilla, React, Preact, Vue or Svelte. To skip
 ```
 pnpm create subito my-app --template react
 ```
+
+With npm it is `npm create subito`, and `npm create subito my-app -- --template react`.

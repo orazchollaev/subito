@@ -1,11 +1,27 @@
 ---
 title: Get started with Subito
-description: Install Subito, add an HTML page and a script, and see your changes in the browser the moment you save. You need Node 22.18 or newer.
+description: Create a project with pnpm create subito, or add Subito to one you have. Save a file and see it change at once. You need Node 22.18 or newer.
 menu: Get started
 animation: request
 ---
 
-## Install it
+## Start a new project
+
+```sh
+pnpm create subito
+```
+
+It asks for a folder and what you want to use: plain JS and TypeScript, React, Preact, Vue or Svelte. Then it can install everything and start the server for you.
+
+With npm it is `npm create subito`. To skip the questions, answer them in the command:
+
+```sh
+pnpm create subito my-app --template vue
+```
+
+npm needs two extra dashes: `npm create subito my-app -- --template vue`. The templates are `vanilla`, `react`, `preact`, `vue` and `svelte`.
+
+## Add it to a project you have
 
 Run this in your project folder:
 
@@ -17,7 +33,7 @@ With npm it is `npm install -D subito`.
 
 If pnpm stops with “Ignored build scripts: esbuild”, run `pnpm approve-builds esbuild` once. Subito uses esbuild to compile your files.
 
-## Add a page and a script
+### Add a page and a script
 
 A project needs an `index.html` with a module script. That script imports everything else.
 
@@ -34,7 +50,7 @@ const app = document.querySelector('#app')!
 app.textContent = 'Hello from Subito'
 ```
 
-## Start it
+### Start it
 
 ```sh
 pnpm subito
@@ -42,7 +58,7 @@ pnpm subito
 
 With npm it is `npx subito`. Open `http://localhost:3000`, change the text in `main.ts` and save. The page shows it at once.
 
-## Add it to your scripts
+### Add it to your scripts
 
 ```json
 {
