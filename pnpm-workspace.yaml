@@ -2,3 +2,5 @@ packages:
   - create-subito
 allowBuilds:
   esbuild: false # works without its install script
+minimumReleaseAgeExclude:
+  - shipeasy@0.6.0
