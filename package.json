@@ -4,7 +4,8 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "bin": "./src/bin.ts",
+  "bin": "./lib/bin.js",
+  "files": ["lib"],
   "engines": {
     "node": ">=22.18"
   },
@@ -15,6 +16,8 @@
     "dev:svelte": "node src/bin.ts playground-svelte",
     "dev:vanilla": "node src/bin.ts playground-vanilla",
     "dev:docs": "node src/bin.ts docs",
+    "build": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
     "test": "node --test",
     "typecheck": "tsc && tsc -p playground && tsc -p playground-vue && tsc -p playground-react && tsc -p playground-vanilla"
   },

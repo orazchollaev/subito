@@ -12,6 +12,8 @@ node src/bin.ts build <folder>  # writes the finished site to <folder>/dist
 pnpm test
 ```
 
+The source runs as it is during development. `pnpm build` turns it into JS in `lib/`, because Node does not run TypeScript from `node_modules`. `pnpm pack` does that too and makes a package you can install in another project; there the command is `subito`.
+
 Add `--port 4000` for another port and `--host` to open the page from other devices on your network.
 
 Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The docs in `docs/` explain how.
