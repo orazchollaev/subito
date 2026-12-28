@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subito docs</title>
+    <meta name="description" content="How to use Subito, a tiny dev server for plain JS, TypeScript, React, Preact, Vue and Svelte." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23f8cb2e'/%3E%3Cellipse cx='6.5' cy='11' rx='3.2' ry='2.3' transform='rotate(-20 6.5 11)' fill='%231d1a4b'/%3E%3Cpath d='M9.4 10V2.5' stroke='%231d1a4b' stroke-width='1.4'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/lottie.js"></script>
+    <script defer src="animations.js"></script>
+    <script defer src="docs.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="hero">
+      <div class="hero-text">
+        <h1>subito</h1>
+        <div>
+          <p>A tiny dev server for plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file and the page changes at once.</p>
+          <pre><code>node src/bin.ts my-app</code></pre>
+        </div>
+      </div>
+      <div class="lottie score" data-animation="score" aria-hidden="true"></div>
+      <div class="hero-foot">
+        <p>Your files go in one by one, and the page grows as they arrive. Save one, and only its part changes.</p>
+        <button type="button" id="motion">Pause animations</button>
+      </div>
+    </header>
+
+    <div class="page">
+      <nav aria-label="Docs">
+        <div>
+          <h2>Use it</h2>
+          <ul>
+            <li><a href="#start">Get started</a></li>
+            <li><a href="#frameworks">Frameworks</a></li>
+            <li><a href="#network">Open it on your phone</a></li>
+            <li><a href="#build">Build your site</a></li>
+            <li><a href="#config">Configuration</a></li>
+            <li><a href="#imports">Packages and files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Understand it</h2>
+          <ul>
+            <li><a href="#page-load">How a page loads</a></li>
+            <li><a href="#updates">Updates on save</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>When it fails</h2>
+          <ul>
+            <li><a href="#errors">Errors</a></li>
+            <li><a href="#limits">Limits</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <main id="content">
+        <section id="start">
+          <h2>Get started</h2>
+          <div class="row">
+            <div>
+              <h3>Try an example</h3>
+              <p>You need Node 22.18 or newer. Subito is not on npm yet, so run it from its own folder, then open <code>http://localhost:3000</code>.</p>
+            </div>
+            <pre><code>pnpm install
+pnpm dev</code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Run your own project</h3>
+              <p>Pass the project folder. Install its packages first, because Subito reads them from <code>node_modules</code>.</p>
+            </div>
+            <pre><code>node src/bin.ts ../my-app</code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Load your script</h3>
+              <p>The folder needs an <code>index.html</code> with a module script. That script imports everything else.</p>
+            </div>
+            <pre><code>&lt;div id="app"&gt;&lt;/div&gt;
+&lt;script type="module"
+  src="/src/main.ts"&gt;&lt;/script&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="frameworks">
+          <h2>Frameworks</h2>
+          <p>Install the framework in your project and import it. These need no plugin:</p>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th scope="col">Framework</th><th scope="col">Files</th><th scope="col">Example</th><th scope="col">Setup</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Plain JS or TS</th><td><code>.js</code> <code>.ts</code></td><td><code>pnpm dev:vanilla</code></td><td>None</td></tr>
+                <tr><th scope="row">React</th><td><code>.jsx</code> <code>.tsx</code></td><td><code>pnpm dev:react</code></td><td>None</td></tr>
+                <tr><th scope="row">Preact</th><td><code>.jsx</code> <code>.tsx</code></td><td><code>pnpm dev</code></td><td><code>jsx: 'preact'</code> in the config</td></tr>
+                <tr><th scope="row">Vue</th><td><code>.vue</code></td><td><code>pnpm dev:vue</code></td><td>None</td></tr>
+                <tr><th scope="row">Svelte 5</th><td><code>.svelte</code> <code>.svelte.ts</code></td><td><code>pnpm dev:svelte</code></td><td>None</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Vue and Svelte files</h3>
+              <p>Import them with their extension. Subito uses the compiler inside your project's own package, so the versions always match.</p>
+              <p>Types inside these files are not checked. Use <code>vue-tsc</code> or <code>svelte-check</code> for that.</p>
+            </div>
+            <pre><code>import { createApp } from 'vue'
+import App from <b>'./App.vue'</b>
+
+createApp(App).mount('#app')</code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Other frameworks</h3>
+              <p>Subito compiles with esbuild, so you can add an esbuild plugin that handles script files.</p>
+            </div>
+            <pre><code><i>// subito.config.ts</i>
+import { somePlugin } from 'some-plugin'
+
+export default {
+  <b>plugins: [somePlugin()],</b>
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="network">
+          <h2>Open it on your phone</h2>
+          <div class="row">
+            <div>
+              <p>By default only your own computer can open the page. Add <code>--host</code> to allow other devices, then open the network address on a phone in the same Wi-Fi. Updates on save work there too.</p>
+              <p>If the page does not load, your firewall is probably blocking Node.</p>
+            </div>
+            <pre><code>node src/bin.ts ../my-app <b>--host</b>
+
+<i>subito → http://localhost:3000
+network → http://192.168.1.20:3000</i></code></pre>
+          </div>
+          <p class="note">Everyone on that network can then read your project's source code. Use it only on networks you trust.</p>
+        </section>
+
+        <section id="build">
+          <h2>Build your site</h2>
+          <div class="row">
+            <div>
+              <p>This writes a small, finished version of your project to <code>dist/</code>. Upload that folder to any static host; Subito is not needed there.</p>
+              <p>Every <code>.html</code> file next to <code>index.html</code> becomes a page. A failed build leaves the last one as it was.</p>
+            </div>
+            <pre><code>node src/bin.ts <b>build</b> ../my-app
+
+<i>    13.3 kB  dist/assets/main-RVNCDG6F.js
+     0.2 kB  dist/assets/main-NOQ74B2Q.css
+     0.4 kB  dist/index.html</i></code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Host it in a subfolder</h3>
+              <p>If the site will not live at the root of its domain, as on GitHub Pages, set <code>base</code> to that folder.</p>
+            </div>
+            <pre><code><i>// subito.config.ts</i>
+export default {
+  <b>base: '/my-app/',</b>
+}</code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Use client-side routes</h3>
+              <p>If your app has its own pages such as <code>/about</code>, tell your host to answer unknown addresses with <code>index.html</code>. The dev server already does.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="config">
+          <h2>Configuration</h2>
+          <div class="row">
+            <div>
+              <p>Create <code>subito.config.ts</code> in the project folder. Every option can be left out. Restart Subito after a change.</p>
+              <p>The flags <code>--port</code> and <code>--host</code> win over the file.</p>
+            </div>
+            <pre><code>export default {
+  port: 3000,
+  host: false,
+  alias: { '@': 'src' },
+  jsx: 'react',
+  base: '/',
+  plugins: [],
+}</code></pre>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Default</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>port</code></th><td>The port to listen on.</td><td><code>3000</code></td></tr>
+                <tr><th scope="row"><code>host</code></th><td><code>false</code> for this computer, <code>true</code> for the whole network, or one address as text.</td><td><code>false</code></td></tr>
+                <tr><th scope="row"><code>alias</code></th><td>Import shortcuts, relative to the project folder. With the one above, <code>@/app</code> means <code>src/app</code>. Add it to <code>paths</code> in <code>tsconfig.json</code> too, for your editor.</td><td>None</td></tr>
+                <tr><th scope="row"><code>jsx</code></th><td>The package that JSX compiles to. <code>jsxImportSource</code> in <code>tsconfig.json</code> wins over it.</td><td><code>'react'</code></td></tr>
+                <tr><th scope="row"><code>base</code></th><td>The folder the built site lives in. It starts and ends with a slash. The dev server ignores it.</td><td><code>'/'</code></td></tr>
+                <tr><th scope="row"><code>plugins</code></th><td>esbuild plugins.</td><td>None</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="imports">
+          <h2>Packages and files</h2>
+          <div class="row">
+            <div>
+              <h3>npm packages</h3>
+              <p>All packages your app imports are bundled together, so code they share is loaded once. You can import a new package without restarting. Restart after you upgrade one.</p>
+            </div>
+            <pre><code>import { useState } from 'react'
+import 'some-package/style.css'</code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Images, JSON and CSS</h3>
+              <p>An image gives you its URL, a JSON file its data. Files in <code>public/</code> are served from the root, so <code>public/robots.txt</code> is <code>/robots.txt</code>.</p>
+            </div>
+            <pre><code>import logo from './logo.svg'  <i>// URL</i>
+import data from './data.json' <i>// data</i>
+import './app.css'</code></pre>
+          </div>
+        </section>
+
+        <section id="page-load">
+          <h2>How a page loads</h2>
+          <div class="row">
+            <div>
+              <p>Browsers already understand <code>import</code>. Subito uses that instead of building one large file.</p>
+              <ol>
+                <li>The browser requests <code>/</code>. Subito bundles the npm packages your scripts use and returns <code>index.html</code>.</li>
+                <li>The browser requests <code>/src/main.tsx</code>. Subito compiles it to JS and rewrites its imports.</li>
+                <li>The browser requests each of those imports, until every file is loaded.</li>
+              </ol>
+            </div>
+            <div class="lottie" data-animation="request" aria-hidden="true"></div>
+          </div>
+          <div class="row">
+            <div>
+              <h3>What the browser gets</h3>
+              <p>Your files on disk never change. Only the answer is different. To watch it happen, open the Network tab in your browser's dev tools and reload.</p>
+            </div>
+            <pre><code><i>// you write</i>
+import { render } from 'preact'
+import { Counter } from './counter'
+
+<i>// the browser gets</i>
+import { render } from <b>"/@dep/preact.js"</b>
+import { Counter } from <b>"/src/counter.tsx"</b></code></pre>
+          </div>
+        </section>
+
+        <section id="updates">
+          <h2>Updates on save</h2>
+          <div class="row">
+            <div>
+              <p>Whenever it can, Subito changes only the part of the page that your edit affects. What you typed or clicked elsewhere stays.</p>
+              <p>A stylesheet is swapped in place. A component is replaced where it stands. Only when neither is possible does the page reload.</p>
+            </div>
+            <div class="lottie" data-animation="update" aria-hidden="true"></div>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th scope="col">You save</th><th scope="col">What happens</th><th scope="col">State</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">A CSS file</th><td>The stylesheet is swapped</td><td>Kept</td></tr>
+                <tr><th scope="row">A Vue template or style</th><td>The component renders again</td><td>Kept</td></tr>
+                <tr><th scope="row">A Vue script or a Svelte component</th><td>The component is mounted again</td><td>Reset in that component</td></tr>
+                <tr><th scope="row">A script that reaches <code>accept()</code></th><td>The accepting file runs again</td><td>Reset in what it renders</td></tr>
+                <tr><th scope="row">Anything else</th><td>The page reloads</td><td>Reset</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Accept changes in a script</h3>
+              <p>Add this line to a file that can safely run twice, such as the one that renders your app. When it or something it imports changes, Subito runs it again instead of reloading.</p>
+              <p>Pass a function to receive the new version of the file.</p>
+            </div>
+            <pre><code>import.meta.hot?.accept()</code></pre>
+          </div>
+          <div class="row">
+            <div>
+              <h3>Tell TypeScript about it</h3>
+              <p>Once per project, for example in <code>src/subito.d.ts</code>.</p>
+            </div>
+            <pre><code>declare module '*.css'
+
+interface ImportMeta {
+  hot?: {
+    accept(
+      onUpdate?: (module: any) =&gt; void
+    ): void
+  }
+}</code></pre>
+          </div>
+          <p class="note">There is no cleanup hook. A <code>setInterval</code> or <code>addEventListener</code> at the top level of an accepting file is added again on every save.</p>
+        </section>
+
+        <section id="errors">
+          <h2>Errors</h2>
+          <div class="row">
+            <p>A syntax error replaces the page with the file, line and column. Fix it, save, and the app comes back.</p>
+            <div class="lottie" data-animation="wrong-note" aria-hidden="true"></div>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th scope="col">Message</th><th scope="col">What to do</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>Port 3000 is already in use</code></th><td>Stop the other program, or pass <code>--port 4000</code>.</td></tr>
+                <tr><th scope="row"><code>Could not resolve "…"</code></th><td>Install the package, or correct the import path.</td></tr>
+                <tr><th scope="row"><code>does not provide an export named "…"</code></th><td>Check the name. The file or package has no such export.</td></tr>
+                <tr><th scope="row"><code>Forbidden</code></th><td>You opened Subito by a computer name. Use the IP address, or set that name as <code>host</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="limits">
+          <h2>Limits</h2>
+          <div class="row">
+            <div>
+              <p>Subito is a young learning project. For a site that people depend on, use Vite.</p>
+              <p>It does not serve hidden files such as <code>.env</code>, or anything outside the project folder.</p>
+            </div>
+            <div>
+              <h3>Missing for now</h3>
+              <ul>
+                <li>Fast Refresh, so React and Preact components lose their state on save</li>
+                <li><code>import.meta.env</code></li>
+                <li>SCSS, Tailwind and CSS Modules</li>
+                <li>npm imports in inline scripts, and <code>srcset</code> in builds</li>
+                <li><code>src</code> on Vue blocks</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="lottie metronome" data-animation="metronome" aria-hidden="true"></div>
+      <div>
+        <h2>Read the source</h2>
+        <p>It is about 900 lines. Start with <code>src/server/server.ts</code>, which connects everything else.</p>
+        <dl>
+          <div><dt><code>src/server</code></dt><dd>Answers requests and decides what each URL is.</dd></div>
+          <div><dt><code>src/compile</code></dt><dd>Turns your files and npm packages into JS for the browser.</dd></div>
+          <div><dt><code>src/build</code></dt><dd>Writes the finished site to <code>dist/</code>.</dd></div>
+          <div><dt><code>src/hmr</code></dt><dd>Watches files and tells the open pages what to update.</dd></div>
+        </dl>
+      </div>
+    </footer>
+  </body>
+</html>
