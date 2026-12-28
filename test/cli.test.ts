@@ -27,7 +27,7 @@ test('build lists the files, or shows the broken code and fails', () => {
   using files = project()
   const good = run('build', files.root)
   assert.equal(good.status, 0, good.stderr)
-  assert.match(good.stdout, /●─* +0\.\d kB +gzip 0\.\d kB +assets\/main-\w+\.js/)
+  assert.match(good.stdout, /─+✦ +0\.\d kB +gzip 0\.\d kB +assets\/main-\w+\.js/)
 
   writeFileSync(join(files.root, 'main.ts'), '\tconst = 1')
   const bad = run('build', files.root)
@@ -49,7 +49,7 @@ test('dev reports saves and shows an error once', { timeout: 15000 }, async () =
   try {
     const [, url] = await until(/Local +(http:\S+)/)
     writeFileSync(join(files.root, 'main.ts'), 'const = 1')
-    await until(/♫ main\.ts/)
+    await until(/↻ main\.ts/)
     await fetch(url)
     await fetch(url)
     await until(/× main\.ts:1:7/)

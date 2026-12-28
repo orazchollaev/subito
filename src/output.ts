@@ -6,14 +6,14 @@ import { styleText } from 'node:util'
 import { gzipSync } from 'node:zlib'
 
 // styleText leaves the colors out when the output is not a terminal, or when NO_COLOR is set.
-const yellow = (text: string) => styleText('yellow', text)
+const lime = (text: string) => styleText('greenBright', text)
 const red = (text: string) => styleText('red', text)
 const dim = (text: string) => styleText('dim', text)
 const bold = (text: string) => styleText('bold', text)
 
 export const version: string = JSON.parse(readFileSync(join(import.meta.dirname, '../package.json'), 'utf8')).version
 
-const title = (text: string) => `\n  ${yellow('♪')} ${styleText(['yellow', 'bold', 'italic'], 'subito')} ${dim(version)}  ${text}\n`
+const title = (text: string) => `\n  ${lime('✦')} ${styleText(['greenBright', 'bold'], 'subito')} ${dim(version)}  ${text}\n`
 const elapsed = () => `${Math.round(performance.now())} ms`
 const kilobytes = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`
 
@@ -33,17 +33,17 @@ export function ready(url: string, networkUrls: string[]): string {
   Local    ${bold(url)}
 ${network.map((text, i) => `  ${i ? '       ' : 'Network'}  ${text}`).join('\n')}
 
-  ${dim('♪ a part changes   ♫ the page reloads   Ctrl+C stops')}
+  ${dim('✦ a part changes   ↻ the page reloads   Ctrl+C stops')}
 `
 }
 
 /** One line per save. */
 export function updated(files: string[], reloads: boolean): string {
   const names = files.length > 3 ? `${files.slice(0, 3).join(', ')} and ${files.length - 3} more` : files.join(', ')
-  return `  ${dim(new Date().toLocaleTimeString('en-GB'))}  ${yellow(reloads ? '♫' : '♪')} ${names}`
+  return `  ${dim(new Date().toLocaleTimeString('en-GB'))}  ${lime(reloads ? '↻' : '✦')} ${names}`
 }
 
-/** Every file is a note on a line: the bigger the file, the further to the right. */
+/** Every file is a thrown star: the bigger the file, the further it flies. */
 export function built(files: Map<string, Uint8Array>, folder: string): string {
   const WIDTH = 24
   const sorted = [...files].sort(([, a], [, b]) => b.length - a.length)
@@ -52,7 +52,7 @@ export function built(files: Map<string, Uint8Array>, folder: string): string {
     const position = Math.round((Math.log(content.length + 1) / largest) * WIDTH)
     const isText = /\.(html|js|css|svg|json)$/.test(path)
     const zipped = isText ? `gzip ${kilobytes(gzipSync(content).length)}` : ''
-    const line = dim('─'.repeat(position)) + yellow('●') + dim('─'.repeat(WIDTH - position))
+    const line = dim('─'.repeat(position)) + lime('✦') + ' '.repeat(WIDTH - position)
     return `  ${line}  ${kilobytes(content.length).padStart(9)}  ${dim(zipped.padEnd(14))}  ${path}`
   })
   const total = sorted.reduce((sum, [, content]) => sum + content.length, 0)
