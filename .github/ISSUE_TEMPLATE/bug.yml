@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Also say what you expected. Paste the error if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: A link to a small project is best. The steps or the file that fails are fine too.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Subito (`pnpm subito --version`), Node (`node --version`) and your system
+      placeholder: Subito 0.3.0, Node 24.1, Windows 11
+    validations:
+      required: true
