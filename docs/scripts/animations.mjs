@@ -1,6 +1,6 @@
 // Draws the small animations of the docs: pnpm animations
 // Every scene is 650 × 220 and 30 frames a second. In a list of layers, the first one is on top.
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 
 const INK = '#1d1a4b', YELLOW = '#f8cb2e', WHITE = '#ffffff', PANEL = '#f1f0f9', LINE = '#c9c6e0'
 const LINK = '#3b2fc4', LILAC = '#8f85ff', CORAL = '#ff7a59'
@@ -61,21 +61,29 @@ const save = (name, frames, layers) =>
   ])
 }
 
-// Every framework is a different shape in the same tune.
+// Every framework is a note in the same tune, with its logo in the head.
 {
-  const shapes = [
-    [YELLOW, rect(-17, -17, 34, 34, 3)],
-    [LINK, oval(0, 0, 38)],
-    [LILAC, path([[0, -22], [21, 0], [0, 22], [-21, 0]], true)],
-    [CORAL, path([[0, -20], [21, 18], [-21, 18]], true)],
-    [INK, path([[-11, -20], [11, -20], [22, 0], [11, 20], [-11, 20], [-22, 0]], true)],
+  // Outlines from simple-icons, 24 × 24 each.
+  const outlines = JSON.parse(readFileSync(new URL('logos.json', import.meta.url), 'utf8'))
+  const logo = (paths, c, size, x = 0, y = 0) => {
+    const drawing = group(...paths.map((k) => ({ ty: 'sh', ks: { a: 0, k: { c: true, ...k } } })), fill(c))
+    drawing.it[drawing.it.length - 1] = { ...still, a: keys([12, 12]), p: keys([x, y]), s: keys([(size / 24) * 100, (size / 24) * 100]) }
+    return drawing
+  }
+  const { javascript, typescript, react, preact, vue, svelte } = outlines
+  const logos = [
+    [logo(typescript, '#3178c6', 21, 10, 9), logo(javascript, '#f7df1e', 21, -10, -9), bar(-20, -19, 20, 20, '#000000', 0)],
+    [logo(react, '#149eca', 44)],
+    [logo(preact, '#673ab8', 42)],
+    [logo([vue[1]], '#34495e', 38, 0, 3), logo([vue[0]], '#41b883', 38, 0, 3)],
+    [logo(svelte, '#ff3e00', 42)],
   ]
-  const lines = [3, 2, 4, 1, 2.5]
+  const heights = [134, 110, 158, 98, 134]
   save('frameworks', 150, [
-    ...shapes.map(([c, shape], i) => {
-      const x = 95 + i * 112, y = 62 + lines[i] * 24, t = 12 + i * 22
-      return layer([group(shape, fill(c)), stripe(17, -4, 17, -72, c, 5)], {
-        p: { [t]: [x, y], [t + 9]: [x, y - 24], [t + 20]: [x, y] }, r: { [t]: 0, [t + 9]: i % 2 ? 14 : -14, [t + 20]: 0 },
+    ...logos.map((shapes, i) => {
+      const x = 95 + i * 112, y = heights[i], t = 12 + i * 22
+      return layer([...shapes, group(oval(0, 0, 64), fill(WHITE), stroke(INK, 4)), stripe(32, 0, 32, -76, INK, 5)], {
+        p: { [t]: [x, y], [t + 9]: [x, y - 18], [t + 20]: [x, y] }, r: { [t]: 0, [t + 9]: i % 2 ? 8 : -8, [t + 20]: 0 },
       })
     }),
     layer([0, 1, 2, 3, 4].map((i) => stripe(20, 62 + i * 24, 630, 62 + i * 24, INK, 2))),
