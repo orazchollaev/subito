@@ -1,0 +1,41 @@
+{
+  "name": "create-subito",
+  "version": "0.0.0",
+  "description": "Start a Subito project with plain JS, React, Preact, Vue or Svelte.",
+  "keywords": [
+    "subito",
+    "create",
+    "template",
+    "react",
+    "preact",
+    "vue",
+    "svelte"
+  ],
+  "homepage": "https://orazchollaev.github.io/subito/",
+  "bugs": "https://github.com/orazchollaev/subito/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orazchollaev/subito.git",
+    "directory": "create-subito"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": "./lib/index.js",
+  "files": [
+    "lib",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node templates.ts && node src/index.ts",
+    "build": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node templates.ts",
+    "prepack": "pnpm build",
+    "test": "node --test",
+    "typecheck": "tsc -p ../tsconfig.json"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
+  }
+}

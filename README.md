@@ -3,6 +3,12 @@
 A tiny dev server and build tool, written to learn how Vite works.
 
 ```
+pnpm create subito   # asks for a folder and a stack, then makes the project
+```
+
+Or add it to a project you have:
+
+```
 pnpm add -D subito
 pnpm subito          # serves your project on http://localhost:3000
 pnpm subito build    # writes the finished site to dist/
@@ -26,7 +32,10 @@ pnpm dev             # Preact example, also dev:react, dev:vue, dev:svelte, dev:
 pnpm dev:docs        # the site on port 3001, first run: pnpm -C docs install
 pnpm test            # needs Node 24 or newer
 pnpm release         # new version on npm and GitHub, with shipeasy
+pnpm release:create  # the same for create-subito, after Subito itself
 ```
+
+`pnpm create subito` lives in `create-subito/`. Its templates are copies of the playgrounds, made when it is packed. Try it with `pnpm --filter create-subito start`.
 
 The source runs as it is during development. `pnpm build` turns it into JS in `lib/`, because Node does not run TypeScript from `node_modules`.
 

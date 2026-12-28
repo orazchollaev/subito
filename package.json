@@ -39,7 +39,8 @@
     "prepack": "pnpm build",
     "test": "node --test",
     "typecheck": "tsc && tsc -p playground && tsc -p playground-vue && tsc -p playground-react && tsc -p playground-vanilla",
-    "release": "shipeasy"
+    "release": "shipeasy",
+    "release:create": "shipeasy --workspaces --filter create-subito"
   },
   "dependencies": {
     "cjs-module-lexer": "^2.3.0",

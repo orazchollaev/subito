@@ -9,5 +9,5 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "create-subito/*.ts", "create-subito/src", "create-subito/test"]
 }
