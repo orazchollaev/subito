@@ -1,5 +1,7 @@
 import type { BuildOptions } from 'esbuild'
+import { join } from 'node:path'
 import type { Project } from '../config.ts'
+import { isFile } from '../paths.ts'
 import { envDefines } from './env.ts'
 import { stylesPlugin } from './styles.ts'
 import { sveltePlugin } from './svelte.ts'
@@ -16,6 +18,8 @@ export const esbuildOptions = (project: Project, production = false) => {
     logLevel: 'silent',
     jsx: 'automatic',
     jsxImportSource: jsx,
+    // Named here because esbuild does not look for it when a plugin finds the file.
+    tsconfig: ['tsconfig.json', 'jsconfig.json'].map((name) => join(root, name)).find(isFile),
     define: envDefines(project, production),
     plugins: [...plugins, vuePlugin(project, production), sveltePlugin(root, production), stylesPlugin(root), urlsPlugin],
   } satisfies BuildOptions

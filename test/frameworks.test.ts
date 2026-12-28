@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { buildProject } from '../src/build/build.ts'
 import { defaults, loadProject, type Config } from '../src/config.ts'
 import { startServer } from '../src/server/server.ts'
 
@@ -38,6 +39,24 @@ test('Svelte: components compile and accept their own changes', async () => {
   const { text } = await server.get('/src/Counter.svelte')
   assert.match(text, /import\.meta\.hot = \{ accept\(onUpdate\)/)
   assert.match(text, /from "\/@dep\/svelte\/internal\/client\.js"/)
+})
+
+test('takes the JSX package from tsconfig.json, for every file', async () => {
+  await using files = await temporary({
+    'index.html': '<script type="module" src="/main.tsx"></script>',
+    'main.tsx': `import { App } from '@/app'; console.log(<App />)`,
+    'app.tsx': 'export const App = () => <b>hi</b>',
+    'tsconfig.json': '{ "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "preact" } }',
+  })
+  const alias = { '@': '.' }
+  using server = await open(files.root, { alias })
+  assert.equal((await server.get('/@dep/preact/jsx-runtime.js')).status, 200)
+  // React is installed here, so only this shows that it was not used.
+  assert.equal((await server.get('/@dep/react/jsx-runtime.js')).status, 404)
+
+  const built = await buildProject({ ...defaults, root: files.root, alias })
+  const code = [...built].filter(([name]) => name.endsWith('.js')).map(([, content]) => Buffer.from(content).toString())
+  assert.doesNotMatch(code.join(), /react\.transitional\.element/)
 })
 
 test('bundles packages that only a worker uses', async () => {
