@@ -1,6 +1,6 @@
 {
   "name": "create-subito",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Start a Subito project with plain JS, React, Preact, Vue or Svelte.",
   "keywords": [
     "subito",
