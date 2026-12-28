@@ -32,7 +32,12 @@ const TYPES: Record<string, string> = {
 }
 
 /** Answers every request: decides what a URL is and who produces it. */
-export function createHandler(project: Project, graph: Graph, browsers: Browsers) {
+export function createHandler(
+  project: Project,
+  graph: Graph,
+  browsers: Browsers,
+  onError?: (error: Error) => void,
+) {
   const { root } = project
   const deps = new Deps()
 
@@ -76,7 +81,7 @@ export function createHandler(project: Project, graph: Graph, browsers: Browsers
 
   return (req: IncomingMessage, res: ServerResponse) => {
     handle(req, res).catch((error: Error) => {
-      console.error(error.message)
+      onError?.(error)
       res.writeHead(500, { 'content-type': HTML }).end(renderError(error.message))
     })
   }

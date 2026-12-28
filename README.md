@@ -26,6 +26,7 @@ Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modul
 src/
   bin.ts        the subito command
   config.ts     reads subito.config.ts
+  output.ts     what the terminal shows
   paths.ts      import path ↔ file ↔ URL
   server/       answers requests
     server.ts     connects all parts, start reading here

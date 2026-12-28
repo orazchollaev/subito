@@ -7,8 +7,8 @@ import type { Project } from '../config.ts'
 import { applyAlias, isExternal, isScript, resolveFile, toUrl } from '../paths.ts'
 import { findReferences, rewritePage } from './html.ts'
 
-/** Writes everything a static host needs to dist/. Returns the size of each built file. */
-export async function buildProject(project: Project): Promise<Map<string, number>> {
+/** Writes everything a static host needs to dist/. Returns the built files. */
+export async function buildProject(project: Project): Promise<Map<string, Uint8Array>> {
   const { root, base } = project
   const dist = join(root, 'dist')
   if (existsSync(dist) && !existsSync(join(dist, 'index.html')))
@@ -54,7 +54,7 @@ export async function buildProject(project: Project): Promise<Map<string, number
     mkdirSync(dirname(join(dist, path)), { recursive: true })
     writeFileSync(join(dist, path), content)
   }
-  return new Map([...files].map(([path, content]) => [path, content.length]))
+  return files
 }
 
 const hash = (content: Buffer) => createHash('sha256').update(content).digest('hex').slice(0, 8)
