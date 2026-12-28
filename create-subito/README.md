@@ -1,5 +1,7 @@
 # create-subito
 
+<img src="https://orazchollaev.github.io/subito/brand/logo.svg" alt="Subito" />
+
 Starts a new [Subito](https://github.com/orazchollaev/subito) project.
 
 ```

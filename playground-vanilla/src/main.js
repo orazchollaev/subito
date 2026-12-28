@@ -3,7 +3,7 @@ import logo from './logo.svg'
 import texts from './texts.json'
 import './app.css'
 
-const image = Object.assign(new Image(), { src: logo, alt: '', width: 96 })
+const image = Object.assign(new Image(), { src: logo, alt: 'Subito' })
 const button = document.createElement('button')
 
 let count = 0

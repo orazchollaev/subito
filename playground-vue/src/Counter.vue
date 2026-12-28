@@ -14,7 +14,7 @@ button {
   padding: 1rem 2rem;
   border: 0;
   border-radius: 0.5rem;
-  background: #18794e;
+  background: #15171f;
   color: white;
   font: inherit;
   font-size: 1.5rem;

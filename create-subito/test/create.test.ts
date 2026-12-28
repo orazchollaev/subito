@@ -21,7 +21,7 @@ test('creates every template, and never writes over files', () => {
       const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
       assert.equal(manifest.name, `my-${name}`)
       assert.match(manifest.devDependencies.subito, /^\^\d/)
-      for (const file of ['index.html', 'src', '.gitignore']) assert.ok(existsSync(join(root, file)), file)
+      for (const file of ['index.html', 'src/logo.svg', 'public/icon.svg', '.gitignore']) assert.ok(existsSync(join(root, file)), file)
       assert.ok(!existsSync(join(root, 'dist')))
     }
 

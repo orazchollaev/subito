@@ -34,7 +34,7 @@ async function create(folder?: string, template?: string) {
   const wrongFolder = folder && problemWith(folder)
   if (wrongFolder) throw new Error(wrongFolder)
 
-  intro(`${styleText('yellow', '♪')} ${styleText(['yellow', 'bold', 'italic'], 'subito')}`)
+  intro(`${styleText('greenBright', '✦')} ${styleText(['greenBright', 'bold'], 'subito')}`)
   folder ??= answer(
     await text({
       message: 'Where should the project go?',
