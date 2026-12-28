@@ -14,7 +14,7 @@ If pnpm stops with "Ignored build scripts: esbuild", run `pnpm approve-builds es
 
 Add `--port 4000` for another port and `--host` to open the page from other devices on your network.
 
-Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The docs in `docs/` explain how.
+Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The [docs](https://orazchollaev.github.io/subito/) explain how.
 
 Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modules, `import.meta.env`, `src` on Vue blocks and npm imports in inline scripts.
 
