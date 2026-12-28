@@ -1,0 +1,67 @@
+# subito
+
+A tiny dev server in the spirit of Vite, written to learn how it works.
+
+```
+pnpm install
+pnpm dev                      # Preact example on http://localhost:3000
+pnpm dev:react                # also dev:vue, dev:svelte, dev:vanilla
+pnpm dev:docs                 # the docs on port 3001, also on your network
+node src/bin.ts <folder>      # any folder with an index.html
+node src/bin.ts build <folder>  # writes the finished site to <folder>/dist
+pnpm test
+```
+
+Add `--port 4000` for another port and `--host` to open the page from other devices on your network.
+
+Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The docs in `docs/` explain how.
+
+Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modules, `import.meta.env`, `src` on Vue blocks and npm imports in inline scripts.
+
+## Code
+
+```
+src/
+  bin.ts        the subito command
+  config.ts     reads subito.config.ts
+  paths.ts      import path ↔ file ↔ URL
+  server/       answers requests
+    server.ts     connects all parts, start reading here
+    handler.ts    decides what each URL is
+    html.ts       index.html and error pages
+  compile/      turns project files into JS for the browser
+    script.ts     every script file, rewrites imports
+    esbuild.ts    settings all builds share
+    vue.ts        .vue → one module
+    svelte.ts     .svelte → module
+    assets.ts     imported CSS, JSON and images → module
+    deps.ts       npm packages
+    commonjs.ts   named imports for packages such as React
+    styles.ts     component styles → CSS file, for builds
+  build/        writes the finished site to dist/
+    build.ts      bundles, names and writes the files
+    html.ts       finds and replaces the files a page uses
+  hmr/          updates open pages after a save
+    watch.ts      which files changed
+    graph.ts      who imports whom
+    updates.ts    changed files → messages
+    browsers.ts   sends messages to the pages
+    client.ts     receives them in the page
+```
+
+`server` uses `compile` and `hmr`, `build` uses `compile`. Those two do not know about `server` or `build`.
+
+## Config
+
+Optional `subito.config.ts` in the project folder. These are the defaults. Restart after changing it.
+
+```ts
+export default {
+  port: 3000,
+  host: false, // true: other devices on your network can open it
+  alias: {}, // { '@': 'src' }
+  jsx: 'react', // or 'preact'
+  base: '/', // the folder the built site lives in
+  plugins: [], // esbuild plugins
+}
+```
