@@ -1,5 +1,7 @@
 # subito
 
+<a href="https://orazchollaev.github.io/subito/"><img src="https://orazchollaev.github.io/subito/brand/banner.svg" alt="Subito" /></a>
+
 A tiny dev server and build tool, written to learn how Vite works.
 
 ```
@@ -30,6 +32,7 @@ Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modul
 pnpm install
 pnpm dev             # Preact example, also dev:react, dev:vue, dev:svelte, dev:vanilla
 pnpm dev:docs        # the site on port 3001, first run: pnpm -C docs install
+pnpm -C docs brand   # draws all logo files again
 pnpm test            # needs Node 24 or newer
 pnpm release         # new version on npm and GitHub, with shipeasy
 pnpm release:create  # the same for create-subito, after Subito itself

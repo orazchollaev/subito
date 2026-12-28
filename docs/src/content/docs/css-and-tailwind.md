@@ -43,7 +43,7 @@ Then import it in your stylesheet:
 @import 'tailwindcss';
 
 @theme {
-  --color-brand: #3b2fc4;
+  --color-brand: #2f6a00;
 }
 ```
 

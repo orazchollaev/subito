@@ -18,12 +18,12 @@ const schema = {
 }
 const output = `pnpm subito build
 
-♪ subito  built in 153 ms
+✦ subito  built in 153 ms
 
-─────────●  22.1 kB  assets/main.js
-──────●───   4.0 kB  assets/main.css
-────●─────   1.2 kB  index.html`
-// In the order of the notes in the animation above them.
+─────────✦   22.1 kB  assets/main.js
+───────✦      4.0 kB  assets/main.css
+─────✦        1.2 kB  index.html`
+// In the order of the stars in the animation above them.
 const frameworks = [
   ['vanilla', 'JS and TypeScript', 'No framework and no setup.'],
   ['react', 'React', 'JSX and TSX work right away.'],
@@ -42,15 +42,15 @@ const features = [
 <Page title="Subito: a tiny dev server and build tool" description={description} schema={schema}>
   <div class="hero">
     <div class="hero-text">
-      <h1><span class="name">subito</span> <span class="tagline">A tiny dev server and build tool for the web</span></h1>
+      <h1><img class="name" src={`${base}brand/wordmark-reversed.svg`} alt="Subito:" width="306" height="79" /> <span class="tagline">A tiny dev server and build tool for the web</span></h1>
       <div>
         <p>Works with plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file and the page changes at once.</p>
         <pre><code>pnpm create subito</code></pre>
       </div>
     </div>
-    <Motion name="score" class="score" />
+    <Motion name="hero" class="scene" />
     <div class="hero-foot">
-      <p>Your files go in one by one, and the page grows as they arrive. Save one, and only its part changes.</p>
+      <p>Every blade is one of your files. Change one file, and only that part of the page updates.</p>
       <a class="button" href={docUrl('index')}>Get started</a>
     </div>
   </div>
@@ -69,7 +69,7 @@ const features = [
     </section>
 
     <section class="band">
-      <h2>Play it with your framework</h2>
+      <h2>Use it with your framework</h2>
       <Motion name="frameworks" />
       <ul class="frameworks">
         {

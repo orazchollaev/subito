@@ -32,11 +32,11 @@ Flags win over the [config file](../config/).
 While the server runs, it prints one line per save:
 
 ```text
-  16:13:21  ♪ src/Counter.vue
-  16:13:40  ♫ index.html
+  16:13:21  ✦ src/Counter.vue
+  16:13:40  ↻ index.html
 ```
 
-- ♪ means one part of the page changed in place
-- ♫ means the page reloaded
+- ✦ means one part of the page changed in place
+- ↻ means the page reloaded
 
-After a build, each file gets a line with a note on it. The further right the note, the larger the file.
+After a build, Subito throws a star for each file. The further it flies, the larger the file.

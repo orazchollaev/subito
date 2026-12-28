@@ -1,0 +1,113 @@
+---
+import Page from '../layouts/Page.astro'
+import { base } from '../menu'
+
+const file = (name: string) => `${base}brand/${name}`
+const site = new URL(base, Astro.site).href
+const logos = [
+  ['logo', 'Logo', 'For headers and lists of tools.'],
+  ['stacked', 'Stacked logo', 'For slides and square spaces.'],
+  ['star', 'Star', 'Where the name is already in sight.'],
+  ['wordmark', 'Name', 'Where the star is already in sight.'],
+]
+const sizes = [64, 48, 32, 24, 16]
+const colors = [
+  ['Ink', '#15171f', 'Dark backgrounds, and text on light ones'],
+  ['Lime', '#c6ff3d', 'The changed blade on dark backgrounds'],
+  ['Leaf', '#5fc400', 'The changed blade on light backgrounds'],
+  ['White', '#ffffff', 'Light backgrounds, and text on ink'],
+]
+const badge = `[![Made with Subito](${site}brand/badge.svg)](${site})`
+---
+
+<Page
+  title="Subito logo, icon, badge and colors"
+  description="Download the Subito logo, icon and badge as SVG or PNG, see them in use, and copy the brand colors for your article, slides or README."
+>
+  <main id="content" class="brand">
+    <h1>The Subito logo</h1>
+    <p class="lead">
+      Every blade of the star is one of your files. Change a file, and only its blade lights up.
+    </p>
+
+    <h2>Logos</h2>
+    <ul class="logos">
+      {
+        logos.map(([name, title, text]) => (
+          <li>
+            <div class="pair">
+              <img src={file(`${name}.svg`)} alt={`${title} on white`} />
+              <img src={file(`${name}-reversed.svg`)} alt={`${title} on ink`} />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <p>
+              <a href={file(`${name}.svg`)} download>For light backgrounds</a>, <a href={file(`${name}-reversed.svg`)} download>for dark ones</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Icon</h2>
+    <div class="sizes">
+      <img src={file('icon.svg')} alt="Dark icon" width="128" height="128" />
+      <img src={file('icon-lime.svg')} alt="Lime icon" width="128" height="128" />
+      {sizes.map((size) => <img src={file('icon.svg')} alt={`Icon at ${size} pixels`} width={size} height={size} />)}
+      {sizes.slice(2).map((size) => <img src={file('star.svg')} alt={`Browser tab icon at ${size} pixels`} width={size} height={size} />)}
+    </div>
+    <p>
+      Download the <a href={file('icon.svg')} download>dark icon</a>, the <a href={file('icon-lime.svg')} download>lime icon</a> or the{' '}
+      <a href={file('icon-512.png')} download>dark icon as PNG</a>. For browser tabs there is a{' '}
+      <a href={`${base}icon.svg`} download>small star</a> with wider gaps. It turns white when the browser is dark.
+    </p>
+
+    <h2>In use</h2>
+    <div class="uses">
+      <figure>
+        <div class="tab"><span><img src={file('star.svg')} alt="" width="16" height="16" /> Subito + React</span></div>
+        <div class="page"><img src={file('logo.svg')} alt="" /><b>React: 3</b></div>
+        <figcaption>A new project from <code>pnpm create subito</code></figcaption>
+      </figure>
+      <figure>
+        <img src={file('banner.svg')} alt="" />
+        <figcaption><a href={file('banner.svg')} download>Banner</a> for a README or an article</figcaption>
+      </figure>
+      <figure>
+        <img src={file('pattern.svg')} alt="" />
+        <figcaption><a href={file('pattern.svg')} download>Pattern</a> that repeats without a seam</figcaption>
+      </figure>
+      <figure>
+        <img src={`${base}social.png`} alt="" />
+        <figcaption><a href={`${base}social.png`} download>Picture</a> for links on social media</figcaption>
+      </figure>
+    </div>
+
+    <h2>Badge</h2>
+    <p>Did you make something with Subito? Put this in your README:</p>
+    <p><img src={file('badge.svg')} alt="Made with Subito" /></p>
+    <pre><code>{badge}</code></pre>
+
+    <h2>Colors</h2>
+    <ul class="colors">
+      {
+        colors.map(([name, hex, text]) => (
+          <li>
+            <span style={`background: ${hex}`} />
+            <h3>{name}</h3>
+            <code>{hex}</code>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Please</h2>
+    <ul>
+      <li>leave free space around the logo, at least as wide as one blade</li>
+      <li>keep the logo at least 80 pixels wide, and use the icon below that</li>
+      <li>do not change the colors, turn the star or add shadows</li>
+      <li>write “Subito” in text, and <code>subito</code> only for the package and the command</li>
+    </ul>
+  </main>
+</Page>

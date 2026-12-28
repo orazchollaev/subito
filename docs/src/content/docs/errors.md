@@ -2,7 +2,7 @@
 title: Errors and how to fix them
 description: The error messages of Subito and what to do about them, from a port that is in use to a package that cannot be found.
 menu: Errors
-animation: wrong-note
+animation: missed
 ---
 
 ## Where you see them

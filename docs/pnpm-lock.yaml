@@ -11,12 +11,19 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
+      '@fontsource/sora':
+        specifier: ^6.0.1
+        version: 6.0.1
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
       lottie-web:
         specifier: ^5.13.0
         version: 5.13.0
+    devDependencies:
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@26.6.12)
 
 packages:
 
@@ -224,6 +231,9 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@fontsource/sora@6.0.1':
+    resolution: {integrity: sha512-z4dZ36YrTgEdhdlJrPLMvYg1EUzzZurhF7hlyTt7YQv6eDXq8nyBCQs5GqHx1Bk91ybKNrnyazs3jDII9MpunQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1613,8 +1623,9 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@fontsource/sora@6.0.1': {}
+
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -2455,8 +2466,7 @@ snapshots:
 
   sax@1.8.1: {}
 
-  semver@7.8.6:
-    optional: true
+  semver@7.8.6: {}
 
   sharp@0.35.6(@types/node@26.6.12):
     dependencies:
@@ -2490,7 +2500,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 26.6.12
-    optional: true
 
   shiki@4.8.2:
     dependencies:

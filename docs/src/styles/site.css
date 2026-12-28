@@ -1,14 +1,14 @@
 :root {
-  --ink: #1d1a4b;
-  --yellow: #f8cb2e;
-  --lilac: #c9c4ff;
-  --panel: #f1f0f9;
-  --line: #dcdaeb;
-  --text: #3a3858;
-  --link: #3b2fc4;
+  --ink: #15171f;
+  --lime: #c6ff3d;
+  --leaf: #5fc400;
+  --mist: #cfd3db;
+  --panel: #eef0f3;
+  --line: #d9dce3;
+  --text: #40444f;
+  --link: #2f6a00;
   --sans: 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
-  --heading: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', var(--sans);
-  --score: Cambria, 'Bodoni 72', Georgia, serif;
+  --heading: Sora, var(--sans);
   --mono: 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
   --side: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2);
 }
@@ -43,7 +43,8 @@ h2,
 h3 {
   color: var(--ink);
   font-family: var(--heading);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -118,24 +119,22 @@ pre {
 
 .site nav a:is(:hover, [aria-current]) {
   text-decoration: underline;
-  text-decoration-color: var(--yellow);
+  text-decoration-color: var(--lime);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.4em;
 }
 
 .site .logo {
-  color: var(--yellow);
-  font: italic 700 1.75rem / 1 var(--score);
-  letter-spacing: -0.03em;
+  line-height: 0;
 }
 
 :is(.site, .hero) :focus-visible {
-  outline-color: var(--yellow);
+  outline-color: var(--lime);
 }
 
 #motion {
   padding: 0.3rem 0.85rem;
-  border: 1px solid var(--lilac);
+  border: 1px solid var(--mist);
   border-radius: 0.5rem;
   background: none;
   color: #fff;
@@ -165,12 +164,10 @@ pre {
   padding: 1.75rem var(--side) 0;
 }
 
-/* Bold italic serif is how scores write dynamics such as "sf". */
 .hero .name {
   display: block;
-  color: var(--yellow);
-  font: italic 700 clamp(5rem, 15vw, 12rem) / 0.8 var(--score);
-  letter-spacing: -0.045em;
+  width: clamp(14rem, 34vw, 28rem);
+  height: auto;
 }
 
 .hero .tagline {
@@ -187,14 +184,14 @@ pre {
 
 .hero-text pre {
   margin-top: 1.1rem;
-  background: var(--yellow);
+  background: var(--lime);
   color: var(--ink);
 }
 
-/* The scene has empty space above and below, so the text may overlap it. */
-.score {
+.scene {
   aspect-ratio: 1400 / 600;
-  margin: -4.5vw 0 -4vw;
+  max-width: 90rem;
+  margin: 0 auto;
   pointer-events: none;
 }
 
@@ -209,14 +206,14 @@ pre {
 
 .hero-foot p {
   max-width: 36rem;
-  color: var(--lilac);
+  color: var(--mist);
 }
 
 .button {
   flex: none;
   padding: 0.7rem 1.5rem;
   border-radius: 0.5rem;
-  background: var(--yellow);
+  background: var(--lime);
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
@@ -263,7 +260,7 @@ pre {
 }
 
 .band.phone {
-  background: var(--lilac);
+  background: var(--mist);
 }
 
 .phone .split {
@@ -274,7 +271,7 @@ pre {
   margin-top: 2.5rem;
 }
 
-/* The columns stand below the notes of the animation. */
+/* The columns stand below the stars of the animation. */
 .frameworks {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -289,7 +286,7 @@ pre {
 }
 
 .frameworks a {
-  font: 600 1.25rem/1.2 var(--heading);
+  font: 700 1.125rem/1.2 var(--heading);
 }
 
 .frameworks p {
@@ -318,12 +315,12 @@ pre {
 
 .choice h3 {
   padding-bottom: 0.6rem;
-  border-bottom: 3px solid var(--yellow);
+  border-bottom: 3px solid var(--lime);
   font-size: 1.375rem;
 }
 
 .choice > :last-child h3 {
-  border-color: var(--lilac);
+  border-color: var(--mist);
 }
 
 .choice ul {
@@ -389,7 +386,7 @@ pre {
 }
 
 .docs nav a[aria-current] {
-  background: var(--yellow);
+  background: var(--lime);
   color: var(--ink);
 }
 
@@ -449,7 +446,7 @@ article blockquote {
   margin-right: 0;
   padding: 0.9rem 1.25rem;
   border-radius: 0.5rem;
-  background: var(--yellow);
+  background: var(--lime);
   color: var(--ink);
 }
 
@@ -492,7 +489,7 @@ td code {
 }
 
 .turn a {
-  font: 600 1.25rem/1.3 var(--heading);
+  font: 700 1.125rem/1.3 var(--heading);
 }
 
 .turn [rel='next'] {
@@ -520,7 +517,142 @@ td code {
   margin: 2rem 0;
 }
 
-/* Footer: colored like an old sheet music edition. */
+/* Brand */
+
+.brand {
+  max-width: 68rem;
+  padding: 3rem 1.25rem 6rem;
+  margin: auto;
+}
+
+.brand h1 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.brand h2 {
+  margin: 4rem 0 1rem;
+  font-size: 2rem;
+}
+
+.brand :is(p, pre) {
+  margin-top: 0.4rem;
+}
+
+.brand .lead {
+  max-width: 40rem;
+  margin-top: 1rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+.brand img {
+  max-width: 100%;
+}
+
+.logos,
+.uses,
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 2.5rem 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.pair img {
+  width: 100%;
+  height: 11rem;
+  padding: 1.75rem;
+  object-fit: contain;
+}
+
+.pair img:last-child {
+  background: var(--ink);
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: end;
+  margin: 1.5rem 0;
+}
+
+.uses {
+  align-items: start;
+}
+
+.uses figure {
+  margin: 0;
+}
+
+.uses figure > img {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.uses figcaption {
+  margin-top: 0.75rem;
+}
+
+.tab {
+  padding: 0.5rem 0.75rem 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--mist);
+}
+
+.tab span {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.35rem 2.5rem 0.35rem 0.75rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.page {
+  display: grid;
+  gap: 1.25rem;
+  place-items: center;
+  padding: 2.5rem 1rem;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.page b {
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 400;
+}
+
+.colors {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.colors span {
+  display: block;
+  height: 6rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+/* Footer */
 
 footer {
   display: grid;
@@ -528,7 +660,7 @@ footer {
   gap: 2rem clamp(2rem, 6vw, 6rem);
   align-items: center;
   padding: 3rem var(--side);
-  background: var(--yellow);
+  background: var(--lime);
   color: var(--ink);
 }
 
@@ -536,7 +668,7 @@ footer a {
   color: inherit;
 }
 
-.metronome {
+.star {
   aspect-ratio: 1;
 }
 
@@ -626,7 +758,7 @@ footer > p {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .score {
+  .scene {
     margin: 0;
   }
 
@@ -654,7 +786,7 @@ footer > p {
     display: block;
   }
 
-  .metronome {
+  .star {
     width: 11rem;
     margin-bottom: 1.5rem;
   }

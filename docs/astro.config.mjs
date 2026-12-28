@@ -1,7 +1,7 @@
 import sitemap from '@astrojs/sitemap'
 import { defineConfig } from 'astro/config'
 
-const ink = '#1d1a4b', yellow = '#f8cb2e', lilac = '#c9c4ff', coral = '#ffa58f'
+const ink = '#15171f', lime = '#c6ff3d', mist = '#a9aebb', bright = '#7fe0c3'
 
 export default defineConfig({
   site: 'https://orazchollaev.github.io',
@@ -16,9 +16,9 @@ export default defineConfig({
         type: 'dark',
         colors: { 'editor.background': ink, 'editor.foreground': '#ffffff' },
         tokenColors: [
-          { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: lilac } },
-          { scope: ['string', 'markup.inline.raw'], settings: { foreground: yellow } },
-          { scope: ['keyword', 'storage', 'entity.name.tag', 'constant.language'], settings: { foreground: coral } },
+          { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: mist } },
+          { scope: ['string', 'markup.inline.raw'], settings: { foreground: lime } },
+          { scope: ['keyword', 'storage', 'entity.name.tag', 'constant.language'], settings: { foreground: bright } },
         ],
       },
     },

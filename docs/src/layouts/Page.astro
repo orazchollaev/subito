@@ -1,6 +1,7 @@
 ---
 import Motion from '../components/Motion.astro'
 import { base, docUrl, loadMenu } from '../menu'
+import '@fontsource/sora/latin-700.css'
 import '../styles/site.css'
 
 interface Props {
@@ -16,8 +17,6 @@ const url = new URL(Astro.url.pathname, Astro.site).href
 const image = new URL(`${base}social.png`, Astro.site).href
 const { groups } = await loadMenu()
 const inDocs = Astro.url.pathname.startsWith(`${base}docs/`)
-const icon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23f8cb2e'/%3E%3Cellipse cx='6.5' cy='11' rx='3.2' ry='2.3' transform='rotate(-20 6.5 11)' fill='%231d1a4b'/%3E%3Cpath d='M9.4 10V2.5' stroke='%231d1a4b' stroke-width='1.4'/%3E%3C/svg%3E"
 ---
 
 <!doctype html>
@@ -36,10 +35,10 @@ const icon =
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Subito: notes turn into a web page" />
+    <meta property="og:image:alt" content="Subito. Change one file. Only that part updates." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1d1a4b" />
-    <link rel="icon" href={icon} />
+    <meta name="theme-color" content="#15171f" />
+    <link rel="icon" href={`${base}icon.svg`} />
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
     <noscript><style is:inline>.lottie { display: none !important }</style></noscript>
@@ -48,7 +47,7 @@ const icon =
     <a class="skip" href="#content">Skip to content</a>
     <header class="site">
       {/* The home page shows the name large. */}
-      {Astro.url.pathname !== base && <a class="logo" href={base}>subito</a>}
+      {Astro.url.pathname !== base && <a class="logo" href={base}><img src={`${base}brand/logo-reversed.svg`} alt="Subito" width="129" height="35" /></a>}
       <nav aria-label="Site">
         <a href={docUrl('index')} aria-current={inDocs ? 'true' : undefined}>Docs</a>
         <a href="https://github.com/orazchollaev/subito">GitHub</a>
@@ -60,7 +59,7 @@ const icon =
     <slot />
 
     <footer>
-      <Motion name="metronome" class="metronome" />
+      <Motion name="star" class="star" />
       <nav aria-label="All pages">
         {
           groups.map(({ name, pages }) => (
@@ -77,7 +76,7 @@ const icon =
       </nav>
       <p>
         Subito is free under the MIT license. The animations play with{' '}
-        <a href="https://github.com/airbnb/lottie-web">lottie-web</a>, <a href={`${base}lottie-license.txt`}>also MIT</a>.
+        <a href="https://github.com/airbnb/lottie-web">lottie-web</a>, <a href={`${base}lottie-license.txt`}>also MIT</a>. You may use <a href={`${base}brand/`}>the logo</a> to link to Subito.
       </p>
     </footer>
     <script>
