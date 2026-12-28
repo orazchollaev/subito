@@ -1,0 +1,36 @@
+{
+  "name": "subito",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "bin": "./src/bin.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/bin.ts playground",
+    "dev:vue": "node src/bin.ts playground-vue",
+    "dev:react": "node src/bin.ts playground-react",
+    "dev:svelte": "node src/bin.ts playground-svelte",
+    "dev:vanilla": "node src/bin.ts playground-vanilla",
+    "dev:docs": "node src/bin.ts docs",
+    "test": "node --test",
+    "typecheck": "tsc && tsc -p playground && tsc -p playground-vue && tsc -p playground-react && tsc -p playground-vanilla"
+  },
+  "dependencies": {
+    "cjs-module-lexer": "^2.3.0",
+    "es-module-lexer": "^3.0.6",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "preact": "^11.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.63.0",
+    "typescript": "^7.1.2",
+    "vue": "^3.5.48"
+  }
+}
