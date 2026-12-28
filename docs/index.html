@@ -19,7 +19,7 @@
         <h1>subito</h1>
         <div>
           <p>A tiny dev server for plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file and the page changes at once.</p>
-          <pre><code>node src/bin.ts my-app</code></pre>
+          <pre><code>pnpm add -D subito</code></pre>
         </div>
       </div>
       <div class="lottie score" data-animation="score" aria-hidden="true"></div>
@@ -63,18 +63,18 @@
           <h2>Get started</h2>
           <div class="row">
             <div>
-              <h3>Try an example</h3>
-              <p>You need Node 22.18 or newer. Subito is not on npm yet, so run it from its own folder, then open <code>http://localhost:3000</code>.</p>
+              <h3>Install it</h3>
+              <p>You need Node 22.18 or newer. Run this in your project folder, then open <code>http://localhost:3000</code>.</p>
             </div>
-            <pre><code>pnpm install
-pnpm dev</code></pre>
+            <pre><code>pnpm add -D subito
+pnpm subito</code></pre>
           </div>
           <div class="row">
             <div>
-              <h3>Run your own project</h3>
+              <h3>Run another folder</h3>
               <p>Pass the project folder. Install its packages first, because Subito reads them from <code>node_modules</code>.</p>
             </div>
-            <pre><code>node src/bin.ts ../my-app</code></pre>
+            <pre><code>pnpm subito my-app</code></pre>
           </div>
           <div class="row">
             <div>
@@ -136,7 +136,7 @@ export default {
               <p>By default only your own computer can open the page. Add <code>--host</code> to allow other devices, then open the network address on a phone in the same Wi-Fi. Updates on save work there too.</p>
               <p>If the page does not load, your firewall is probably blocking Node.</p>
             </div>
-            <pre><code>node src/bin.ts ../my-app <b>--host</b>
+            <pre><code>pnpm subito <b>--host</b>
 
 <i>Local    http://localhost:3000
 Network  http://192.168.1.20:3000</i></code></pre>
@@ -151,7 +151,7 @@ Network  http://192.168.1.20:3000</i></code></pre>
               <p>This writes a small, finished version of your project to <code>dist/</code>. Upload that folder to any static host; Subito is not needed there.</p>
               <p>Every <code>.html</code> file next to <code>index.html</code> becomes a page. A failed build leaves the last one as it was.</p>
             </div>
-            <pre><code>node src/bin.ts <b>build</b> ../my-app
+            <pre><code>pnpm subito <b>build</b>
 
 <i>13.3 kB  assets/main-RVNCDG6F.js
  0.4 kB  index.html

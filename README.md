@@ -1,24 +1,32 @@
 # subito
 
-A tiny dev server in the spirit of Vite, written to learn how it works.
+A tiny dev server and build tool, written to learn how Vite works.
 
 ```
-pnpm install
-pnpm dev                      # Preact example on http://localhost:3000
-pnpm dev:react                # also dev:vue, dev:svelte, dev:vanilla
-pnpm dev:docs                 # the docs on port 3001, also on your network
-node src/bin.ts <folder>      # any folder with an index.html
-node src/bin.ts build <folder>  # writes the finished site to <folder>/dist
-pnpm test
+pnpm add -D subito
+pnpm subito          # serves your project on http://localhost:3000
+pnpm subito build    # writes the finished site to dist/
 ```
 
-The source runs as it is during development. `pnpm build` turns it into JS in `lib/`, because Node does not run TypeScript from `node_modules`. `pnpm pack` does that too and makes a package you can install in another project; there the command is `subito`.
+You need Node 22.18 or newer and an `index.html` with a module script. To use another folder, add its name: `pnpm subito my-app`.
 
 Add `--port 4000` for another port and `--host` to open the page from other devices on your network.
 
 Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The docs in `docs/` explain how.
 
 Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modules, `import.meta.env`, `src` on Vue blocks and npm imports in inline scripts.
+
+## Work on Subito
+
+```
+pnpm install
+pnpm dev             # Preact example, also dev:react, dev:vue, dev:svelte, dev:vanilla
+pnpm dev:docs        # the docs on port 3001, also on your network
+pnpm test            # needs Node 24 or newer
+pnpm release         # new version on npm and GitHub, with shipeasy
+```
+
+The source runs as it is during development. `pnpm build` turns it into JS in `lib/`, because Node does not run TypeScript from `node_modules`.
 
 ## Code
 
