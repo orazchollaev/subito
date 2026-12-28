@@ -93,7 +93,8 @@ const projectFiles = ({ root, alias }: Project): Plugin => ({
       const path = applyAlias(specifier, alias)
       if (!path.startsWith('/') || isExternal(path)) return
       const file = resolveFile(path, importer, root)
-      return file ? { path: file } : { external: kind === 'url-token' }
+      if (file) return { path: file }
+      if (kind === 'url-token') return { external: true }
     })
     onLoad({ filter: /\.\w+$/, namespace: 'file' }, ({ path }) => {
       if (isScript(path) || /\.(css|json)$/.test(path)) return

@@ -1,5 +1,5 @@
 import type { Plugin } from 'esbuild'
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -24,7 +24,9 @@ export interface Project extends Config {
 export const defaults: Config = { port: 3000, host: false, alias: {}, jsx: 'react', base: '/', plugins: [] }
 
 /** Combines defaults, subito.config.ts from the project folder and command line flags. */
-export async function loadProject(root: string, flags: Partial<Config> = {}): Promise<Project> {
+export async function loadProject(folder: string, flags: Partial<Config> = {}): Promise<Project> {
+  // esbuild reports real paths, so a linked folder (/tmp on macOS is one) must be resolved first.
+  const root = realpathSync(folder)
   const file = join(root, 'subito.config.ts')
   const config = existsSync(file) ? (await import(pathToFileURL(file).href)).default : {}
   const unknown = Object.keys(config).filter((key) => !(key in defaults))

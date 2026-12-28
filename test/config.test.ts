@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { defaults, loadProject } from '../src/config.ts'
 
 async function projectWith(config?: string) {
-  const root = await mkdtemp(join(tmpdir(), 'subito-'))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'subito-')))
   if (config) await writeFile(join(root, 'subito.config.ts'), config)
   return { root, [Symbol.asyncDispose]: () => rm(root, { recursive: true }) }
 }
