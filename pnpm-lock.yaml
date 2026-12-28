@@ -40,8 +40,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       shipeasy:
-        specifier: ^0.5.2
-        version: 0.5.2
+        specifier: ^0.6.0
+        version: 0.6.0
       svelte:
         specifier: ^5.63.0
         version: 5.63.0
@@ -718,8 +718,8 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
-  shipeasy@0.5.2:
-    resolution: {integrity: sha512-ylXg/WPTjp0nZk9rry333hrV/mFvFwiBoU33BrBA5h1TwRRNFR6OlCCBwCXlvK8hEakc4YE6m7IRMMDJJTViMw==}
+  shipeasy@0.6.0:
+    resolution: {integrity: sha512-HcFCB75nzNFYXh2vB+SmtkxRQart7/R24xBZ6Iymmf9y9Ino+p5YUFRa4i+Uu8wh58Aik2jPaS5Di4dP6pbqvg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1250,7 +1250,7 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  shipeasy@0.5.2: {}
+  shipeasy@0.6.0: {}
 
   sisteransi@2.0.1: {}
 

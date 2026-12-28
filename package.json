@@ -55,7 +55,7 @@
     "preact": "^11.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "shipeasy": "^0.5.2",
+    "shipeasy": "^0.6.0",
     "svelte": "^5.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
