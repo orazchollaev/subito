@@ -1,6 +1,6 @@
 {
   "name": "subito",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A tiny dev server and build tool for plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file, see it change at once.",
   "keywords": [
     "dev-server",

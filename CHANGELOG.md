@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 (2026-12-28)
+
+### Features
+
+- add pnpm create subito (18b3056)
+- support Tailwind, web workers, import.meta.env and packages in CSS (799fda7)
+
+### Bug Fixes
+
+- use the JSX package from tsconfig.json for every file (07bfe04)
+- build scripts and styles without quotes in HTML (81a8e2b)
+
+### Documentation
+
+- show framework logos in the animation (f68f4dc)
+- rebuild the site with Astro, with a page for every topic (8ae3ba8)
+- explain the pnpm esbuild message (ef62285)
+
 ## 0.1.0 (2026-12-28)
 
 ### Features
