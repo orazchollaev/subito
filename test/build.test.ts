@@ -29,7 +29,7 @@ test('bundles scripts, styles and images and points the page at them', async () 
     'photo.png': 'photo',
     'public/icon.svg': '<svg/>',
     'src/main.ts': `import './app.css'; import url from '@/logo.svg'; import data from './data.json'
-      import.meta.hot?.accept(); console.log(url, data.text, process.env.NODE_ENV); import('./lazy')`,
+      import.meta.hot?.accept(); import.meta.hot?.dispose(() => {}); console.log(url, data.text, process.env.NODE_ENV); import('./lazy')`,
     'src/app.css': 'body { background: url(./logo.svg) }',
     'src/logo.svg': '<svg/>',
     'src/data.json': '{ "text": "from json" }',
@@ -50,7 +50,7 @@ test('bundles scripts, styles and images and points the page at them', async () 
   const main = files.read(files.asset(/^main-.*\.js$/))
   assert.match(main, /from json/)
   assert.match(main, /"production"/)
-  assert.doesNotMatch(main, /\.accept/)
+  assert.doesNotMatch(main, /\.accept|\.dispose/)
   const logo = '/sub/' + files.asset(/^logo-/)
   assert.ok(main.includes(logo))
   assert.ok(files.read(files.asset(/^main-.*\.css$/)).includes(logo))

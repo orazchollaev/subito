@@ -32,10 +32,12 @@ export async function compileScript(file: string, project: Project, graph: Graph
   const accepts = /import\.meta\.hot\??\.accept\(/.test(code)
   graph.update(url, imports, accepts)
   if (!accepts) return code
-  // client.ts calls the function passed to accept() with the new version of this module.
+  // client.ts calls the function passed to accept() with the new version of this module,
+  // and the one passed to dispose() just before it imports that version.
   // changedImports tells a Vue component that its script must run again. Vue files update themselves.
   const changedImports = imports.map((url) => graph.versioned(url)).filter((url) => /(?<!\.vue)\?t=/.test(url))
-  return `import.meta.hot = { accept(onUpdate) { (window.__subito_accept ??= {})[${JSON.stringify(url)}] = onUpdate }, changedImports: ${JSON.stringify(changedImports.join(' '))} }; ${code}`
+  const key = JSON.stringify(url)
+  return `import.meta.hot = { accept(onUpdate) { (window.__subito_accept ??= {})[${key}] = onUpdate }, dispose(cleanup) { (window.__subito_dispose ??= {})[${key}] = cleanup }, changedImports: ${JSON.stringify(changedImports.join(' '))} }; ${code}`
 }
 
 /** Returns undefined for imports that stay as they are. */
