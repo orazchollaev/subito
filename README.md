@@ -10,6 +10,8 @@ pnpm subito build    # writes the finished site to dist/
 
 You need Node 22.18 or newer and an `index.html` with a module script. To use another folder, add its name: `pnpm subito my-app`.
 
+If pnpm stops with "Ignored build scripts: esbuild", run `pnpm approve-builds esbuild` once.
+
 Add `--port 4000` for another port and `--host` to open the page from other devices on your network.
 
 Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The docs in `docs/` explain how.
