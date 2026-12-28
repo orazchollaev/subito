@@ -3,6 +3,7 @@ export class Graph {
   #importers = new Map<string, Set<string>>()
   #accepting = new Set<string>()
   #versions = new Map<string, number>()
+  #styles = new Map<string, string[] | 'all'>()
 
   /** Records what a freshly compiled module imports and whether it calls import.meta.hot.accept(). */
   update(url: string, imports: string[], accepts: boolean) {
@@ -13,6 +14,16 @@ export class Graph {
     }
     if (accepts) this.#accepting.add(url)
     else this.#accepting.delete(url)
+  }
+
+  /** Records which files a stylesheet was made from. */
+  updateStyles(url: string, sources: string[] | 'all') {
+    this.#styles.set(url, sources)
+  }
+
+  /** The stylesheets to load again after a file changed. */
+  stylesFrom(file: string): string[] {
+    return [...this.#styles].filter(([, sources]) => sources === 'all' || sources.includes(file)).map(([url]) => url)
   }
 
   /** Browsers run each URL once, so a changed module needs a new one. */

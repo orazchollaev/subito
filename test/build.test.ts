@@ -91,6 +91,33 @@ test('keeps the last build when the new one fails, and folders it did not make',
   assert.ok(existsSync(join(files.root, 'dist/thesis.txt')))
 })
 
+test('builds workers and files from new URL(), also with unquoted attributes', async () => {
+  using files = temporary({
+    'index.html': '<link rel=stylesheet href=page.css><script type=module src=/main.ts></script>',
+    'page.css': 'p { color: red }',
+    'main.ts': `// new Worker(new URL('./gone.ts', import.meta.url))
+      new Worker(new URL('./work.ts', import.meta.url), { type: 'module' })
+      console.log(new URL('./photo.png', import.meta.url), new URL('/api', location.href))`,
+    'work.ts': `import { text } from './text'; const typed: string = text; postMessage(typed)`,
+    'text.ts': `export const text = 'from the worker'`,
+    'photo.png': 'photo',
+  })
+  await buildProject({ ...defaults, root: files.root, base: '/sub/' })
+  const html = files.read('index.html')
+  assert.ok(html.includes(`href="/sub/${files.asset(/^page-.*\.css$/)}"`), html)
+  assert.ok(html.includes(`src="/sub/${files.asset(/^main-/)}"`), html)
+  const main = files.read(files.asset(/^main-/))
+  assert.ok(main.includes('/sub/' + files.asset(/^photo-/)))
+  const worker = files.asset(/^work-.*\.js$/)
+  assert.ok(main.includes('/sub/' + worker))
+  const code = files.read(worker)
+  assert.match(code, /from the worker/)
+  assert.doesNotMatch(code, /\bimport\b|: string/)
+
+  writeFileSync(join(files.root, 'main.ts'), `new Worker(new URL('./gone.ts', import.meta.url))`)
+  await assert.rejects(buildProject({ ...defaults, root: files.root }), /Could not find \.\/gone\.ts/)
+})
+
 test('explains what it cannot bundle', async () => {
   using files = temporary({ 'index.html': `<script type="module">import './x.js'</script>` })
   await assert.rejects(buildProject({ ...defaults, root: files.root }), /move the inline script to a file/)

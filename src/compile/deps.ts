@@ -38,6 +38,7 @@ async function scanDeps(entryPoints: string[], project: Project): Promise<string
     setup({ onResolve }) {
       onResolve({ filter: /.*/ }, ({ path: specifier, kind, importer }) => {
         if (kind === 'entry-point') return
+        specifier = specifier.replace(/\?url$/, '') // a worker, see urls.ts
         const path = applyAlias(specifier, alias)
         if (isBare(path)) deps.add(path)
         if (isBare(path) || isExternal(path)) return { external: true }
@@ -55,9 +56,11 @@ async function scanDeps(entryPoints: string[], project: Project): Promise<string
 async function bundleDeps(names: string[], project: Project): Promise<Map<string, string>> {
   const { root } = project
   const options = esbuildOptions(project)
+  const shared = packageOptions()
   const { outputFiles } = await build({
     ...options,
-    ...packageOptions(),
+    ...shared,
+    define: { ...options.define, ...shared.define },
     entryPoints: Object.fromEntries(names.map((name) => [name, name])),
     outdir: root,
     plugins: [wrapCommonJs(root), ...options.plugins],

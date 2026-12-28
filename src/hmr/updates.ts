@@ -6,7 +6,9 @@ export function findUpdates(files: string[], root: string, graph: Graph): string
   const version = Date.now()
   const updates = files.flatMap((file) => {
     const url = toUrl(file, root)
-    return url.endsWith('.css') ? url : (graph.change(url, version) ?? 'reload')
+    const styles = graph.stylesFrom(file)
+    if (url.endsWith('.css')) return styles.length ? styles : 'reload'
+    return [...styles, ...(graph.change(url, version) ?? ['reload'])]
   })
   return updates.includes('reload') ? ['reload'] : [...new Set(updates)]
 }

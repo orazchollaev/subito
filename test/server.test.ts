@@ -33,7 +33,7 @@ test('serves html, compiled scripts and npm packages', async () => {
 
 test('css is a module when imported and plain css when linked', async () => {
   assert.match(await text('/src/app.css?import'), /createElement/)
-  assert.match(await text('/src/app.css'), /^body \{/)
+  assert.match(await text('/src/app.css'), /^body \{/m)
 })
 
 test('does not serve files outside the root, hidden files or foreign hosts', async () => {

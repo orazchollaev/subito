@@ -1,4 +1,4 @@
-import { build, type Metafile, type Plugin } from 'esbuild'
+import { build, type BuildOptions, type Metafile, type Plugin } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join, resolve, sep } from 'node:path'
@@ -60,29 +60,54 @@ export async function buildProject(project: Project): Promise<Map<string, Uint8A
 const hash = (content: Buffer) => createHash('sha256').update(content).digest('hex').slice(0, 8)
 const fromDist = (output: string) => output.replace(/^dist\//, '')
 
-async function bundle(entryPoints: string[], project: Project) {
-  const { root, base } = project
+function bundleOptions(project: Project) {
   const options = esbuildOptions(project, true)
   const shared = packageOptions(true)
-  const { outputFiles, metafile } = await build({
+  return {
     ...options,
     ...shared,
-    define: { ...shared.define, 'import.meta.hot': 'undefined' },
-    entryPoints,
+    define: { ...options.define, ...shared.define, 'import.meta.hot': 'undefined' },
     outdir: 'dist',
     entryNames: 'assets/[name]-[hash]',
     chunkNames: 'assets/[name]-[hash]',
     assetNames: 'assets/[name]-[hash]',
-    publicPath: base,
+    publicPath: project.base,
     minify: true,
     target: 'es2022',
     metafile: true,
-    plugins: [projectFiles(project), ...options.plugins],
-  })
+  } satisfies BuildOptions
+}
+
+async function bundle(entryPoints: string[], project: Project) {
+  const { root } = project
+  const options = bundleOptions(project)
+  const plugins = [workers(project), projectFiles(project), ...options.plugins]
+  const { outputFiles, metafile } = await build({ ...options, entryPoints, plugins })
   const files = new Map<string, Uint8Array>()
   for (const { path, contents } of outputFiles) files.set(toUrl(path, join(root, 'dist')).slice(1), contents)
   return { files, outputs: metafile.outputs }
 }
+
+/** Files from `new URL('./file', import.meta.url)`, see urls.ts. Scripts there are workers and get a bundle of their own. */
+const workers = (project: Project, parents: string[] = []): Plugin => ({
+  name: 'workers',
+  setup({ onResolve, onLoad }) {
+    onResolve({ filter: /\?url$/ }, ({ path: specifier, importer }) => {
+      const file = resolveFile(specifier.slice(0, -'?url'.length), importer, project.root)
+      if (!file) return { errors: [{ text: `Could not find ${specifier.slice(0, -'?url'.length)}` }] }
+      if (!isScript(file)) return { path: file }
+      if (parents.includes(file)) return { errors: [{ text: 'subito build cannot bundle a worker that starts itself' }] }
+      // The name decides the extension of the built file.
+      return { path: file.replace(/\.\w+$/, '.js'), namespace: 'worker', pluginData: file }
+    })
+    onLoad({ filter: /.*/, namespace: 'worker' }, async ({ pluginData: file }) => {
+      const options = bundleOptions(project)
+      const plugins = [workers(project, [...parents, file]), projectFiles(project), ...options.plugins]
+      const { outputFiles } = await build({ ...options, splitting: false, metafile: false, entryPoints: [file], plugins })
+      return { contents: outputFiles.find(({ path }) => path.endsWith('.js'))!.contents, loader: 'file' }
+    })
+  },
+})
 
 /** Resolves aliases and paths from the root like the dev server does, and gives every asset a URL. */
 const projectFiles = ({ root, alias }: Project): Plugin => ({

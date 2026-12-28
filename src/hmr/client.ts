@@ -10,7 +10,6 @@ new EventSource('/@subito/events').onmessage = ({ data }) => {
   }
   const links = [...document.querySelectorAll('link[rel=stylesheet]')]
     .filter((link) => new URL(link.href).pathname === changed)
-  if (!links.length) return location.reload()
   // A new URL makes the browser fetch the file again.
   for (const link of links) link.href = changed + '?t=' + Date.now()
 }

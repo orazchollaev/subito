@@ -5,6 +5,7 @@ import { extname, join, relative } from 'node:path'
 import { assetModule, cssModule } from '../compile/assets.ts'
 import { Deps } from '../compile/deps.ts'
 import { compileScript } from '../compile/script.ts'
+import { compileStyles } from '../compile/styles.ts'
 import type { Project } from '../config.ts'
 import type { Browsers } from '../hmr/browsers.ts'
 import type { Graph } from '../hmr/graph.ts'
@@ -67,6 +68,11 @@ export function createHandler(
     if (imported) {
       const version = url.searchParams.get('t')
       return send(200, JS, await assetModule(version ? `${path}?t=${version}` : path, file))
+    }
+    if (extname(file) === '.css') {
+      const { code, sources } = await compileStyles(file, project)
+      graph.updateStyles(path, sources)
+      return send(200, CSS, code)
     }
     send(200, TYPES[extname(file)] ?? 'application/octet-stream', await readFile(file))
   }

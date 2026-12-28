@@ -40,6 +40,18 @@ test('Svelte: components compile and accept their own changes', async () => {
   assert.match(text, /from "\/@dep\/svelte\/internal\/client\.js"/)
 })
 
+test('bundles packages that only a worker uses', async () => {
+  await using files = await temporary({
+    'index.html': '<script type="module" src="/main.ts"></script>',
+    'main.ts': `new Worker(new URL('./work.ts', import.meta.url), { type: 'module' })`,
+    'work.ts': `import { h } from 'preact'; postMessage(typeof h)`,
+  })
+  using server = await open(files.root)
+  assert.match((await server.get('/main.ts')).text, /new URL\("\.\/work\.ts", import\.meta\.url\)/)
+  assert.match((await server.get('/work.ts')).text, /from "\/@dep\/preact\.js"/)
+  assert.equal((await server.get('/@dep/preact.js')).status, 200)
+})
+
 test('plain JS: alias, JSON and images', async () => {
   using server = await open(join(project, 'playground-vanilla'))
   const { text } = await server.get('/src/main.js')

@@ -1,20 +1,25 @@
 import type { BuildOptions } from 'esbuild'
 import type { Project } from '../config.ts'
+import { envDefines } from './env.ts'
 import { stylesPlugin } from './styles.ts'
 import { sveltePlugin } from './svelte.ts'
+import { urlsPlugin } from './urls.ts'
 import { vuePlugin } from './vue.ts'
 
 /** Shared by the dev server and the build, so both understand the same files. The project's own plugins go first. */
-export const esbuildOptions = ({ root, jsx, plugins }: Project, production = false) =>
-  ({
+export const esbuildOptions = (project: Project, production = false) => {
+  const { root, jsx, plugins } = project
+  return {
     absWorkingDir: root,
     format: 'esm',
     write: false,
     logLevel: 'silent',
     jsx: 'automatic',
     jsxImportSource: jsx,
-    plugins: [...plugins, vuePlugin(root, production), sveltePlugin(root, production), stylesPlugin],
-  }) satisfies BuildOptions
+    define: envDefines(project, production),
+    plugins: [...plugins, vuePlugin(project, production), sveltePlugin(root, production), stylesPlugin(root), urlsPlugin],
+  } satisfies BuildOptions
+}
 
 /** For builds that include npm packages. */
 export const packageOptions = (production = false) =>

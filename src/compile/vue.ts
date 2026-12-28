@@ -1,24 +1,34 @@
-import type { Plugin } from 'esbuild'
+import type { BuildFailure, Plugin } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import type * as Compiler from 'vue/compiler-sfc'
+import type { Project } from '../config.ts'
 import { toUrl } from '../paths.ts'
-import { importStyles } from './styles.ts'
+import { compileStyles, importStyles } from './styles.ts'
+import { importUrls } from './urls.ts'
 
 const hash = (text: string) => createHash('sha256').update(text).digest('hex').slice(0, 8)
 
 /** Lets esbuild load .vue files. The compiler comes from the project, so it matches its Vue version. */
-export const vuePlugin = (root: string, production: boolean): Plugin => ({
+export const vuePlugin = (project: Project, production: boolean): Plugin => ({
   name: 'vue',
-  setup({ onLoad }) {
+  setup({ initialOptions, onLoad }) {
+    const { root } = project
     onLoad({ filter: /\.vue$/, namespace: 'file' }, async ({ path }) => {
       const source = await readFile(path, 'utf8')
       const compiler: typeof Compiler = createRequire(join(root, 'package.json'))('vue/compiler-sfc')
       try {
-        return compileVue(compiler, source, path, hash(toUrl(path, root)), production)
+        const id = hash(toUrl(path, root))
+        const { js, css, loader, scriptHash } = compileVue(compiler, source, path, id, production)
+        if (production) return { contents: `${importStyles(path, css)}\n${importUrls(js)}\nexport default __sfc`, loader }
+        // A bundle during development only looks for packages, see deps.ts.
+        if (initialOptions.bundle) return { contents: `${importUrls(js)}\nexport default __sfc`, loader }
+        const styles = css && (await compileStyles(path, project, css)).code
+        return { contents: js + hotUpdate(id, scriptHash, styles), loader }
       } catch (error) {
+        if ('errors' in (error as object)) return { errors: (error as BuildFailure).errors }
         const { message, loc } = error as Compiler.CompilerError
         const location = loc?.start && { file: path, line: loc.start.line, column: loc.start.column - 1 }
         return { errors: [{ text: message, location }] }
@@ -69,12 +79,12 @@ function compileVue(compiler: typeof Compiler, source: string, filename: string,
     return result.code
   })
 
-  const contents = `import 'vue'
+  const js = `import 'vue'
 ${scriptCode}
 ${templateCode}
-${styles.some((style) => style.scoped) ? `__sfc.__scopeId = 'data-v-${id}'` : ''}
-${isProd ? `${importStyles(filename, css.join('\n'))}\nexport default __sfc` : hotUpdate(id, hash(scriptCode), css.join('\n'))}`
-  return { contents, loader: (lang ?? 'js') as 'js' | 'jsx' | 'ts' | 'tsx' }
+${styles.some((style) => style.scoped) ? `__sfc.__scopeId = 'data-v-${id}'` : ''}`
+  const loader = (lang ?? 'js') as 'js' | 'jsx' | 'ts' | 'tsx'
+  return { js, css: css.join('\n'), loader, scriptHash: hash(scriptCode) }
 }
 
 /**
