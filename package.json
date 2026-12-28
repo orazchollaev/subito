@@ -1,11 +1,30 @@
 {
   "name": "subito",
   "version": "0.0.1",
-  "private": true,
+  "description": "A tiny dev server and build tool for plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file, see it change at once.",
+  "keywords": [
+    "dev-server",
+    "build-tool",
+    "hmr",
+    "esbuild",
+    "typescript",
+    "react",
+    "preact",
+    "vue",
+    "svelte"
+  ],
+  "homepage": "https://github.com/orazchollaev/subito#readme",
+  "bugs": "https://github.com/orazchollaev/subito/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orazchollaev/subito.git"
+  },
   "license": "MIT",
   "type": "module",
   "bin": "./lib/bin.js",
-  "files": ["lib"],
+  "files": [
+    "lib"
+  ],
   "engines": {
     "node": ">=22.18"
   },
@@ -19,7 +38,8 @@
     "build": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "prepack": "pnpm build",
     "test": "node --test",
-    "typecheck": "tsc && tsc -p playground && tsc -p playground-vue && tsc -p playground-react && tsc -p playground-vanilla"
+    "typecheck": "tsc && tsc -p playground && tsc -p playground-vue && tsc -p playground-react && tsc -p playground-vanilla",
+    "release": "shipeasy"
   },
   "dependencies": {
     "cjs-module-lexer": "^2.3.0",
@@ -33,6 +53,7 @@
     "preact": "^11.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "shipeasy": "^0.5.2",
     "svelte": "^5.63.0",
     "typescript": "^7.1.2",
     "vue": "^3.5.48"

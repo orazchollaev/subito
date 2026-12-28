@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/shipeasy/schema.json",
+  "git": { "requireBranch": "main" },
+  "npm": { "access": "public" },
+  "github": { "release": true },
+  "hooks": {
+    "beforeBump": ["pnpm typecheck", "pnpm test"]
+  }
+}

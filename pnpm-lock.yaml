@@ -36,6 +36,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      shipeasy:
+        specifier: ^0.5.2
+        version: 0.5.2
       svelte:
         specifier: ^5.63.0
         version: 5.63.0
@@ -499,6 +502,11 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
+  shipeasy@0.5.2:
+    resolution: {integrity: sha512-ylXg/WPTjp0nZk9rry333hrV/mFvFwiBoU33BrBA5h1TwRRNFR6OlCCBwCXlvK8hEakc4YE6m7IRMMDJJTViMw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
@@ -856,6 +864,8 @@ snapshots:
   react@19.3.1: {}
 
   scheduler@0.28.0: {}
+
+  shipeasy@0.5.2: {}
 
   source-map-js@1.3.0: {}
 
