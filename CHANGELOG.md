@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-12-28)
+
+### Features
+
+- **create:** add an icon and the Subito logo to new projects (fe0d54e)
+- show the new star in the terminal (a60ed2e)
+
+### Documentation
+
+- new logo, colors, animations and a brand page (bb68481)
+- start with pnpm create subito (2a12500)
+
 ## 0.2.0 (2026-12-28)
 
 ### Features
