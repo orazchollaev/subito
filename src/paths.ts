@@ -24,4 +24,12 @@ export function resolveFile(specifier: string, importer: string, root: string): 
   return bases.flatMap((base) => SUFFIXES.map((suffix) => base + suffix)).find(isFile)
 }
 
+/** Whether a file belongs to the project itself, not to a package. */
+export const isInside = (root: string, file: string) => !/^\.\.([\\/]|$)|^[a-z]:|(^|[\\/])node_modules[\\/]/i.test(relative(root, file))
+
+/** src="…", href='…' or poster=… in a tag, with the value in `double`, `single` or `bare`. */
+export const LINK = /(\s(?:src|href|poster)\s*=\s*)(?:"(?<double>[^"]+)"|'(?<single>[^']+)'|(?<bare>[^\s"'>]+))/gi
+export const linksIn = (tag: string) =>
+  [...tag.matchAll(LINK)].map(({ groups }) => (groups!.double ?? groups!.single ?? groups!.bare) as string)
+
 export const toUrl = (file: string, root: string) => '/' + relative(root, file).split(sep).join('/')

@@ -1,5 +1,5 @@
 import { dirname, extname, join } from 'node:path'
-import { isExternal, isFile, isScript } from '../paths.ts'
+import { isExternal, isFile, isScript, LINK, linksIn } from '../paths.ts'
 
 export interface Reference {
   /** The attribute value as written in the page. */
@@ -10,7 +10,6 @@ export interface Reference {
 }
 
 const TAG = /<[a-z][^>]*>/gi
-const ATTRIBUTE = /(\s(?:src|href|poster)=)(["'])([^"']+)\2/gi
 
 /** Finds the project files a page uses. */
 export function findReferences(html: string, page: string, root: string): Reference[] {
@@ -19,7 +18,7 @@ export function findReferences(html: string, page: string, root: string): Refere
       throw new Error(`${page}: move the inline script to a file. subito build cannot bundle imports in inline scripts.`)
 
   return [...html.matchAll(TAG)].flatMap(([tag]) =>
-    [...tag.matchAll(ATTRIBUTE)].flatMap(([, , , url]) => {
+    linksIn(tag).flatMap((url) => {
       const path = decodeURI(url.replace(/[?#].*/, ''))
       if (!path || isExternal(url) || extname(path) === '.html') return []
       const file = [join(path.startsWith('/') ? root : dirname(page), path), join(root, 'public', path)].find(isFile)
@@ -38,9 +37,9 @@ const isModule = (attributes: string) => /\btype=["']?module\b/i.test(attributes
 /** Points the page at the built files and adds the stylesheets that its scripts import. */
 export function rewritePage(html: string, urls: Map<string, string>, stylesheets: string[]): string {
   const page = html.replace(TAG, (tag) =>
-    tag.replace(ATTRIBUTE, (whole, name, quote, url) => {
-      const built = urls.get(url)
-      return built ? name + quote + built + quote : whole
+    tag.replace(LINK, (whole, name, double, single, bare) => {
+      const built = urls.get(double ?? single ?? bare)
+      return built ? `${name}"${built}"` : whole
     }),
   )
   const links = stylesheets.map((url) => `<link rel="stylesheet" href="${url}" />\n`).join('')
