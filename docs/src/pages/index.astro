@@ -1,0 +1,148 @@
+---
+import Motion from '../components/Motion.astro'
+import Page from '../layouts/Page.astro'
+import { base, docUrl } from '../menu'
+
+const description =
+  'Subito is a tiny dev server and build tool for plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file and see it change at once.'
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'Subito',
+  description,
+  url: new URL(base, Astro.site).href,
+  codeRepository: 'https://github.com/orazchollaev/subito',
+  programmingLanguage: 'TypeScript',
+  runtimePlatform: 'Node.js',
+  license: 'https://opensource.org/license/mit',
+}
+const output = `pnpm subito build
+
+♪ subito  built in 153 ms
+
+─────────●  22.1 kB  assets/main.js
+──────●───   4.0 kB  assets/main.css
+────●─────   1.2 kB  index.html`
+// In the order of the notes in the animation above them.
+const frameworks = [
+  ['vanilla', 'JS and TypeScript', 'No framework and no setup.'],
+  ['react', 'React', 'JSX and TSX work right away.'],
+  ['preact', 'Preact', 'One line in the config.'],
+  ['vue', 'Vue', 'Components keep their state.'],
+  ['svelte', 'Svelte 5', 'With runes, also in .ts files.'],
+]
+const features = [
+  ['css-and-tailwind', 'styles', 'Tailwind without a plugin', 'Import Tailwind 4 in your stylesheet and use its classes. Every new class is there when you save.'],
+  ['packages-and-files', 'imports', 'Import more than scripts', 'npm packages, images, JSON, fonts and stylesheets all come in through import.'],
+  ['env', 'env', 'Secrets stay out of the page', 'Variables from .env reach your code only if their name starts with SUBITO_ or VITE_.'],
+  ['web-workers', 'worker', 'Heavy work in the background', 'Start a web worker the standard way. It can be TypeScript and use npm packages too.'],
+]
+---
+
+<Page title="Subito: a tiny dev server and build tool" description={description} schema={schema}>
+  <div class="hero">
+    <div class="hero-text">
+      <h1><span class="name">subito</span> <span class="tagline">A tiny dev server and build tool for the web</span></h1>
+      <div>
+        <p>Works with plain JS, TypeScript, React, Preact, Vue and Svelte. Save a file and the page changes at once.</p>
+        <pre><code>pnpm add -D subito</code></pre>
+      </div>
+    </div>
+    <Motion name="score" class="score" />
+    <div class="hero-foot">
+      <p>Your files go in one by one, and the page grows as they arrive. Save one, and only its part changes.</p>
+      <a class="button" href={docUrl('index')}>Get started</a>
+    </div>
+  </div>
+
+  <main id="content" class="home">
+    <section class="split">
+      <div>
+        <h2>Fix one thing, keep the rest</h2>
+        <p>
+          Subito sends the browser only what you changed. The form you filled in and the menu you opened stay as they are,
+          so you do not have to click your way back after every save.
+        </p>
+        <p><a href={docUrl('hot-updates')}>How updates work</a></p>
+      </div>
+      <Motion name="update" />
+    </section>
+
+    <section class="band">
+      <h2>Play it with your framework</h2>
+      <Motion name="frameworks" />
+      <ul class="frameworks">
+        {
+          frameworks.map(([id, name, text]) => (
+            <li>
+              <a href={docUrl(id)}>{name}</a>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>What it takes care of</h2>
+      <div class="features">
+        {
+          features.map(([id, animation, title, text]) => (
+            <div>
+              <Motion name={animation} />
+              <h3><a href={docUrl(id)}>{title}</a></h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="band phone">
+      <div class="split">
+        <Motion name="phone" />
+        <div>
+          <h2>See it on your phone</h2>
+          <p>Start with <code>--host</code> and open the address it shows on any device in the same Wi-Fi. Both screens update when you save.</p>
+          <p><a href={docUrl('phone')}>Open it on your phone</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>One command makes it ready</h2>
+        <p>
+          <code>subito build</code> writes small files to <code>dist/</code>. Put that folder on GitHub Pages, Netlify or any
+          other static host.
+        </p>
+        <pre><code set:text={output} /></pre>
+        <p><a href={docUrl('deploy')}>Put your site online</a></p>
+      </div>
+      <Motion name="deploy" />
+    </section>
+
+    <section>
+      <h2>Subito or Vite?</h2>
+      <div class="choice">
+        <div>
+          <h3>Take Subito when</h3>
+          <ul>
+            <li>you want a small tool whose whole source you can read in an evening</li>
+            <li>you are starting a hobby project, a demo or a small site</li>
+            <li>you want to learn what a dev server does</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Take Vite when</h3>
+          <ul>
+            <li>other people depend on your site</li>
+            <li>you need its plugins, SCSS or server rendering</li>
+            <li>your React components must keep their state on every save</li>
+          </ul>
+        </div>
+      </div>
+      <p><a href={docUrl('move-from-vite')}>Try Subito in a Vite project</a></p>
+    </section>
+  </main>
+</Page>

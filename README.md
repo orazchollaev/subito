@@ -14,16 +14,16 @@ If pnpm stops with "Ignored build scripts: esbuild", run `pnpm approve-builds es
 
 Add `--port 4000` for another port and `--host` to open the page from other devices on your network.
 
-Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The [docs](https://orazchollaev.github.io/subito/) explain how.
+Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Tailwind 4, web workers and `import.meta.env` need no plugin. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The [docs](https://orazchollaev.github.io/subito/) explain how.
 
-Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modules, `import.meta.env`, `src` on Vue blocks and npm imports in inline scripts.
+Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modules, `src` on Vue blocks and npm imports in inline scripts.
 
 ## Work on Subito
 
 ```
 pnpm install
 pnpm dev             # Preact example, also dev:react, dev:vue, dev:svelte, dev:vanilla
-pnpm dev:docs        # the docs on port 3001, also on your network
+pnpm dev:docs        # the site on port 3001, first run: pnpm -C docs install
 pnpm test            # needs Node 24 or newer
 pnpm release         # new version on npm and GitHub, with shipeasy
 ```
@@ -50,7 +50,10 @@ src/
     assets.ts     imported CSS, JSON and images → module
     deps.ts       npm packages
     commonjs.ts   named imports for packages such as React
-    styles.ts     component styles → CSS file, for builds
+    styles.ts     stylesheets and component styles
+    tailwind.ts   Tailwind → CSS
+    env.ts        .env files → import.meta.env
+    urls.ts       workers and files from new URL()
   build/        writes the finished site to dist/
     build.ts      bundles, names and writes the files
     html.ts       finds and replaces the files a page uses
@@ -63,6 +66,8 @@ src/
 ```
 
 `server` uses `compile` and `hmr`, `build` uses `compile`. Those two do not know about `server` or `build`.
+
+The site in `docs/` is a separate Astro project. `pnpm -C docs animations` draws its small animations again.
 
 ## Config
 

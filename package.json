@@ -34,7 +34,7 @@
     "dev:react": "node src/bin.ts playground-react",
     "dev:svelte": "node src/bin.ts playground-svelte",
     "dev:vanilla": "node src/bin.ts playground-vanilla",
-    "dev:docs": "node src/bin.ts docs",
+    "dev:docs": "pnpm -C docs dev",
     "build": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "prepack": "pnpm build",
     "test": "node --test",

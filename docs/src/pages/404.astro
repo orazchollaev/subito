@@ -1,0 +1,13 @@
+---
+import Motion from '../components/Motion.astro'
+import Page from '../layouts/Page.astro'
+import { docUrl } from '../menu'
+---
+
+<Page title="Page not found | Subito" description="This page does not exist." index={false}>
+  <main id="content" class="lost">
+    <h1>This page does not exist</h1>
+    <Motion name="wrong-note" />
+    <p>The address may have changed. <a href={docUrl('index')}>Start at the docs</a> to find what you were looking for.</p>
+  </main>
+</Page>

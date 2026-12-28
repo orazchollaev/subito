@@ -1,0 +1,4 @@
+# A project of its own, so installing Subito does not install the site.
+allowBuilds:
+  esbuild: false
+  sharp: false

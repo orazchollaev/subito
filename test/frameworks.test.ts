@@ -88,7 +88,7 @@ test('uses the plugins and the jsx package from the config', async () => {
 })
 
 test('listens on the network only when asked', async () => {
-  const root = join(project, 'docs')
+  const root = join(project, 'playground')
   const local = await startServer({ ...defaults, root, port: 0 })
   const open = await startServer({ ...defaults, root, port: 0, host: true })
   try {

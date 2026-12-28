@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content'
+import Motion from '../../components/Motion.astro'
+import Page from '../../layouts/Page.astro'
+import { base, docUrl, loadMenu } from '../../menu'
+
+export async function getStaticPaths() {
+  const { all } = await loadMenu()
+  return all.map((page, i) => ({
+    params: { slug: page.id === 'index' ? undefined : page.id },
+    props: { page, previous: all[i - 1], next: all[i + 1] },
+  }))
+}
+
+const { page, previous, next } = Astro.props
+const { title, description, animation } = page.data
+const { Content, headings } = await render(page)
+const { groups } = await loadMenu()
+const sections = headings.filter(({ depth }) => depth === 2)
+
+const url = new URL(docUrl(page.id), Astro.site).href
+const crumb = (position: number, name: string, item: string) => ({ '@type': 'ListItem', position, name, item })
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'TechArticle', headline: title, description, url, inLanguage: 'en', about: 'Subito' },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        crumb(1, 'Subito', new URL(base, Astro.site).href),
+        crumb(2, 'Docs', new URL(docUrl('index'), Astro.site).href),
+        ...(page.id === 'index' ? [] : [crumb(3, page.data.menu, url)]),
+      ],
+    },
+  ],
+}
+---
+
+<Page title={`${title} | Subito docs`} description={description} schema={schema} type="article">
+  <div class="docs">
+    <details class="menu" open>
+      <summary>All docs</summary>
+      <nav aria-label="Docs">
+        {
+          groups.map(({ name, pages }) => (
+            <div>
+              <h2>{name}</h2>
+              <ul>
+                {pages.map(({ id, data }) => (
+                  <li>
+                    <a href={docUrl(id)} aria-current={id === page.id ? 'page' : undefined}>
+                      {data.menu}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </details>
+    <script is:inline>
+      // On small screens the menu starts closed.
+      if (matchMedia('(max-width: 60rem)').matches) document.querySelector('.menu').open = false
+    </script>
+
+    <main id="content">
+      <article>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        {animation && <Motion name={animation} />}
+        <Content />
+      </article>
+      <nav class="turn" aria-label="Next and previous page">
+        {previous && <a rel="prev" href={docUrl(previous.id)}><small>Previous</small>{previous.data.menu}</a>}
+        {next && <a rel="next" href={docUrl(next.id)}><small>Next</small>{next.data.menu}</a>}
+      </nav>
+    </main>
+
+    {
+      sections.length > 1 && (
+        <nav class="contents" aria-labelledby="contents">
+          <h2 id="contents">On this page</h2>
+          <ul>
+            {sections.map(({ slug, text }) => (
+              <li><a href={`#${slug}`}>{text}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</Page>
