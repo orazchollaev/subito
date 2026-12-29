@@ -13,7 +13,7 @@ Subito follows Vite's ideas, so a plain Vue, React or Svelte app needs few chang
 - `import.meta.env.DEV`, `PROD`, `MODE` and `BASE_URL`
 - [Variables](../env/) in `.env` files whose names start with `VITE_`
 - [Web workers](../web-workers/) and files with `new URL('./file', import.meta.url)`
-- `import.meta.hot.accept()`
+- `import.meta.hot.accept()` and `import.meta.hot.dispose()`
 
 ## What to change
 

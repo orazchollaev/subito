@@ -37,9 +37,18 @@ import.meta.hot?.accept((updated) => {
 })
 ```
 
-In a build, `import.meta.hot` is empty and this code is removed.
+A `setInterval` or `addEventListener` at the top level of the file is added again each time it runs. Pass a function to `dispose()` to remove the old one first:
 
-> There is no cleanup hook. A `setInterval` or `addEventListener` at the top level of an accepting file is added again on every save.
+```ts
+const timer = setInterval(tick, 1000)
+
+import.meta.hot?.accept()
+import.meta.hot?.dispose(() => clearInterval(timer))
+```
+
+Subito calls it once, just before the new version of the file runs. Call it in the same file as `accept()`.
+
+In a build, `import.meta.hot` is empty and this code is removed.
 
 ## How Subito finds what to update
 

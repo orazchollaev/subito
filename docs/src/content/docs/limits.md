@@ -11,7 +11,6 @@ Subito is a young learning project and wants to stay small. For a site that peop
 - Fast Refresh, so React and Preact components lose their state on save
 - CSS Modules
 - A proxy for your API
-- A cleanup hook for `import.meta.hot`
 - `srcset` in builds
 - `import` in inline scripts, in builds
 - `src="…"` on Vue blocks

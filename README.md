@@ -24,7 +24,7 @@ Add `--port 4000` for another port and `--host` to open the page from other devi
 
 Works with plain JS and TS, React, Preact, Vue and Svelte 5. Other frameworks can be added with esbuild plugins. Tailwind 4, web workers and `import.meta.env` need no plugin. Files are compiled per request, npm packages are bundled in memory, and saves update the page without a reload where possible. The [docs](https://orazchollaev.github.io/subito/) explain how.
 
-Not supported yet: Fast Refresh for React and Preact, `dispose`, SCSS, CSS modules, `src` on Vue blocks and npm imports in inline scripts.
+Not supported yet: Fast Refresh for React and Preact, SCSS, CSS modules, `src` on Vue blocks and npm imports in inline scripts.
 
 ## Help with Subito
 

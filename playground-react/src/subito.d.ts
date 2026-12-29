@@ -5,5 +5,5 @@ declare module '*.svg' {
 }
 
 interface ImportMeta {
-  hot?: { accept(onUpdate?: (module: any) => void): void }
+  hot?: { accept(onUpdate?: (module: any) => void): void; dispose(cleanup: () => void): void }
 }
